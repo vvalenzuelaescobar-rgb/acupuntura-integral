@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acupuntura Integral – Sabiduría de la Medicina Tradicional China</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jade: {
+              DEFAULT: '#2E6F5E',
+              light: '#458B78',
+              soft: '#E6F0EC',
+              deep: '#163A32',
+              dark: '#0F2822'
+            },
+            beige: '#F5EFE6',
+            warm: '#FAF7F2',
+            gold: {
+              DEFAULT: '#C8A96A',
+              soft: '#F4ECDD',
+              dark: '#9B7C3F'
+            },
+            stone: '#6B7280',
+            elem: {
+              wood: '#3E7354',
+              fire: '#B84F42',
+              earth: '#C0923E',
+              metal: '#6F7A82',
+              water: '#28566D'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF7F2;
+      color: #163A32;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .subtle-border { border: 1px solid rgba(22, 58, 50, 0.12); }
+    .gold-border { border: 1px solid rgba(200, 169, 106, 0.45); }
+    .card-hover { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -12px rgba(22, 58, 50, 0.18);
+      border-color: rgba(46, 111, 94, 0.35);
+    }
+    .fade-in { animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes qiFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .meridian-path {
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+    .meridian-path-active {
+      stroke-dasharray: 4 2;
+      animation: qiFlow 1.6s linear infinite;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F5EFE6; }
+    ::-webkit-scrollbar-thumb { background: #B8C4BF; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2E6F5E; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 100%; background: white; padding: 24px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-warm/95 backdrop-blur-md border-b border-jade-deep/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="navigate('inicio')" class="flex items-center gap-3 text-left group shrink-0">
+        <div class="w-10 h-10 rounded-full bg-jade-deep flex items-center justify-center text-gold shadow-sm border border-gold/40 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a4.5 4.5 0 0 0 0 9 4.5 4.5 0 0 1 0 9"/>
+            <circle cx="12" cy="7.5" r="1.2" fill="currentColor"/>
+            <circle cx="12" cy="16.5" r="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-jade-deep leading-none block">Acupuntura Integral</span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-stone hidden sm:block">Sabiduría de la Medicina Tradicional China</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden xl:flex items-center gap-1 text-xs font-medium text-jade-deep/80">
+        <button data-nav="inicio" onclick="navigate('inicio')" class="nav-btn px-3 py-2 rounded-full transition">Inicio</button>
+        <button data-nav="atlas" onclick="navigate('atlas')" class="nav-btn px-3 py-2 rounded-full transition">Atlas</button>
+        <button data-nav="meridianos" onclick="navigate('meridianos')" class="nav-btn px-3 py-2 rounded-full transition">Meridianos</button>
+        <button data-nav="puntos" onclick="navigate('puntos')" class="nav-btn px-3 py-2 rounded-full transition">Puntos OMS</button>
+        <button data-nav="autoayuda" onclick="navigate('autoayuda')" class="nav-btn px-3 py-2 rounded-full transition">Autoayuda</button>
+        <button data-nav="protocolos" onclick="navigate('protocolos')" class="nav-btn px-3 py-2 rounded-full transition">Protocolos</button>
+        <button data-nav="fundamentos" onclick="navigate('fundamentos')" class="nav-btn px-3 py-2 rounded-full transition">Fundamentos</button>
+        <button data-nav="academia" onclick="navigate('academia')" class="nav-btn px-3 py-2 rounded-full transition">Academia</button>
+        <button data-nav="fichas" onclick="navigate('fichas')" class="nav-btn px-3 py-2 rounded-full transition">Fichas</button>
+        <button data-nav="asistente" onclick="navigate('asistente')" class="nav-btn px-3 py-2 rounded-full transition">Asistente IA</button>
+      </nav>
+
+      <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl border border-jade-deep/15 text-jade-deep hover:bg-beige transition" aria-label="Abrir menú">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-jade-deep/10 bg-warm px-4 py-3 shadow-lg">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
+        <button onclick="navigate('inicio'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="home" class="w-4 h-4 text-jade"></i> Inicio</button>
+        <button onclick="navigate('atlas'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-jade"></i> Atlas</button>
+        <button onclick="navigate('meridianos'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="git-branch" class="w-4 h-4 text-jade"></i> Meridianos</button>
+        <button onclick="navigate('puntos'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-jade"></i> Puntos OMS</button>
+        <button onclick="navigate('autoayuda'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="hand" class="w-4 h-4 text-jade"></i> Autoayuda</button>
+        <button onclick="navigate('protocolos'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="clipboard-list" class="w-4 h-4 text-jade"></i> Protocolos</button>
+        <button onclick="navigate('fundamentos'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-jade"></i> Fundamentos</button>
+        <button onclick="navigate('academia'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-jade"></i> Academia</button>
+        <button onclick="navigate('fichas'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-jade"></i> Fichas</button>
+        <button onclick="navigate('asistente'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-left hover:bg-beige flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-gold-dark"></i> Asistente IA</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SAFETY BANNER -->
+  <div class="bg-jade-deep text-warm/90 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-gold shrink-0"></i>
+        <span><strong>Aviso educativo y de seguridad:</strong> Integra teoría tradicional MTC con evidencia científica referencial. <strong>No diagnostica enfermedades ni reemplaza la evaluación médica.</strong></span>
+      </div>
+      <span class="text-gold/90 text-[11px] shrink-0">Técnicas invasivas: solo para profesionales acreditados</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-beige border-t border-jade-deep/10 mt-12 py-8 px-4 text-xs text-stone">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6">
+      <div class="max-w-md">
+        <p class="font-display text-xl font-bold text-jade-deep mb-1">Acupuntura Integral</p>
+        <p class="leading-relaxed">Plataforma educativa, de consulta y autocuidado no invasivo basada en la nomenclatura estándar de la Organización Mundial de la Salud (OMS) y la literatura clásica de Medicina Tradicional China.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div>
+          <p class="font-semibold text-jade-deep mb-2">Consulta</p>
+          <ul class="space-y-1">
+            <li><button onclick="navigate('atlas')" class="hover:text-jade">Atlas Anatómico</button></li>
+            <li><button onclick="navigate('meridianos')" class="hover:text-jade">12 Meridianos</button></li>
+            <li><button onclick="navigate('puntos')" class="hover:text-jade">Puntos Clásicos</button></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-jade-deep mb-2">Práctica</p>
+          <ul class="space-y-1">
+            <li><button onclick="navigate('autoayuda')" class="hover:text-jade">Digitopresión</button></li>
+            <li><button onclick="navigate('protocolos')" class="hover:text-jade">Protocolos</button></li>
+            <li><button onclick="navigate('fichas')" class="hover:text-jade">Fichas Locales</button></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-jade-deep mb-2">Urgencias</p>
+          <p class="text-[11px] leading-snug">Ante síntomas graves (dolor torácico, disnea, fiebre alta persistente, déficit neurológico), acuda inmediatamente a urgencias médicas.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POINT DETAIL MODAL -->
+  <div id="point-modal" class="fixed inset-0 z-50 hidden bg-jade-dark/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-warm w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-gold/30 flex flex-col overflow-hidden fade-in">
+      <div id="point-modal-header" class="px-6 py-4 bg-jade-deep text-warm flex items-start justify-between gap-4"></div>
+      <div id="point-modal-body" class="p-6 overflow-y-auto space-y-5 text-sm"></div>
+      <div class="px-6 py-3 bg-beige/70 border-t border-jade-deep/10 flex items-center justify-between text-xs">
+        <span class="text-stone">Fuente: Nomenclatura Estándar OMS / Literatura Clásica MTC</span>
+        <button onclick="closePointModal()" class="px-4 py-2 rounded-full bg-jade-deep text-warm font-medium hover:bg-jade transition">Cerrar ficha</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE BOX -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-jade-deep text-warm text-xs font-medium shadow-xl border border-gold/40 flex items-center gap-2 fade-in"></div>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER
+    // =========================================================================
+    const ELEMENTS = {
+      Madera: { color: '#3E7354', bg: '#EBF3ED', yin: 'Hígado (LR)', yang: 'Vesícula Biliar (GB)', emotion: 'Ira / Frustración', season: 'Primavera', flavor: 'Ácido' },
+      Fuego:  { color: '#B84F42', bg: '#F9ECE9', yin: 'Corazón (HT) / Pericardio (PC)', yang: 'Intestino Delgado (SI) / San Jiao (TE)', emotion: 'Alegría / Agitación', season: 'Verano', flavor: 'Amargo' },
+      Tierra: { color: '#C0923E', bg: '#F7F1E3', yin: 'Bazo-Páncreas (SP)', yang: 'Estómago (ST)', emotion: 'Preocupación / Reflexión excesiva', season: 'Final de verano', flavor: 'Dulce' },
+      Metal:  { color: '#6F7A82', bg: '#EEF0F1', yin: 'Pulmón (LU)', yang: 'Intestino Grueso (LI)', emotion: 'Tristeza / Duelo', season: 'Otoño', flavor: 'Picante' },
+      Agua:   { color: '#28566D', bg: '#E8EFF3', yin: 'Riñón (KI)', yang: 'Vejiga (BL)', emotion: 'Miedo / Inseguridad', season: 'Invierno', flavor: 'Salado' }
+    };
+
+    const MERIDIANS = [
+      { code: 'LU', name: 'Pulmón', chinese: '手太陰肺經', pinyin: 'Shǒu Tài Yīn Fèi Jīng', polarity: 'Yin', element: 'Metal', organ: 'Pulmón (Zang)', hours: '03:00 – 05:00', pointsCount: 11, color: '#6F7A82', pair: 'LI', flow: 'Desde el tórax hacia el hombro y cara anterolateral del brazo hasta el pulgar.', functions: 'Gobierna el Qi y la respiración, difunde y desciende el Qi, regula las vías del agua y se asocia con la piel.', keyPoints: ['LU1','LU5','LU7','LU9'] },
+      { code: 'LI', name: 'Intestino Grueso', chinese: '手陽明大腸經', pinyin: 'Shǒu Yáng Míng Dà Cháng Jīng', polarity: 'Yang', element: 'Metal', organ: 'Intestino Grueso (Fu)', hours: '05:00 – 07:00', pointsCount: 20, color: '#8A96A0', pair: 'LU', flow: 'Desde el dedo índice, sube por el dorso-radial del brazo hasta el ala nasal contralateral.', functions: 'Recibe desechos, reabsorbe líquidos y excreta. Despeja viento-calor y desbloquea cabeza y rostro.', keyPoints: ['LI4','LI11','LI20'] },
+      { code: 'ST', name: 'Estómago', chinese: '足陽明胃經', pinyin: 'Zú Yáng Míng Wèi Jīng', polarity: 'Yang', element: 'Tierra', organ: 'Estómago (Fu)', hours: '07:00 – 09:00', pointsCount: 45, color: '#C0923E', pair: 'SP', flow: 'Desde el borde infraorbitario, desciende por rostro, tórax, abdomen y pierna anterolateral hasta el 2.º dedo del pie.', functions: 'Recibe y descompone alimentos, hace descender el Qi. Fuente fundamental de Qi y Sangre.', keyPoints: ['ST25','ST36','ST40'] },
+      { code: 'SP', name: 'Bazo-Páncreas', chinese: '足太陰脾經', pinyin: 'Zú Tài Yīn Pí Jīng', polarity: 'Yin', element: 'Tierra', organ: 'Bazo (Zang)', hours: '09:00 – 11:00', pointsCount: 21, color: '#9E7630', pair: 'ST', flow: 'Desde el dedo gordo del pie, asciende por la cara medial de pierna y abdomen hasta el tórax lateral.', functions: 'Transforma y transporta nutrientes y líquidos, mantiene la sangre en los vasos y gobierna músculos.', keyPoints: ['SP6','SP9'] },
+      { code: 'HT', name: 'Corazón', chinese: '手少陰心經', pinyin: 'Shǒu Shào Yīn Xīn Jīng', polarity: 'Yin', element: 'Fuego', organ: 'Corazón (Zang)', hours: '11:00 – 13:00', pointsCount: 9, color: '#B84F42', pair: 'SI', flow: 'Desde la axila, desciende por la cara anteromedial del brazo hasta el meñique.', functions: 'Gobierna la sangre y vasos sanguíneos, alberga el Shen (mente/espíritu) y se abre en la lengua.', keyPoints: ['HT7'] },
+      { code: 'SI', name: 'Intestino Delgado', chinese: '手太陽小腸經', pinyin: 'Shǒu Tài Yáng Xiǎo Cháng Jīng', polarity: 'Yang', element: 'Fuego', organ: 'Intestino Delgado (Fu)', hours: '13:00 – 15:00', pointsCount: 19, color: '#CD6D60', pair: 'HT', flow: 'Desde el meñique cubital, sube por el antebrazo, escápula y cuello hasta la oreja.', functions: 'Separa lo puro de lo impuro; libera el canal en cuello, escápula y oído.', keyPoints: ['SI3'] },
+      { code: 'BL', name: 'Vejiga', chinese: '足太陽膀胱經', pinyin: 'Zú Tài Yáng Páng Guāng Jīng', polarity: 'Yang', element: 'Agua', organ: 'Vejiga (Fu)', hours: '15:00 – 17:00', pointsCount: 67, color: '#28566D', pair: 'KI', flow: 'Desde el canto interno del ojo, cruza el cráneo y desciende por la espalda y pierna posterior hasta el 5.º dedo del pie.', functions: 'Almacena y excreta la orina. Alberga los puntos Shu dorsales para regular todos los órganos Zang-Fu.', keyPoints: ['BL2','BL23','BL40','BL60'] },
+      { code: 'KI', name: 'Riñón', chinese: '足少陰腎經', pinyin: 'Zú Shào Yīn Shèn Jīng', polarity: 'Yin', element: 'Agua', organ: 'Riñón (Zang)', hours: '17:00 – 19:00', pointsCount: 27, color: '#1B3B4B', pair: 'BL', flow: 'Desde la planta del pie (KI1), rodea el maléolo medial y asciende por la pierna interna y tronco.', functions: 'Almacena el Jing (esencia), gobierna huesos, médula, agua y recepción del Qi.', keyPoints: ['KI1','KI3'] },
+      { code: 'PC', name: 'Pericardio', chinese: '手厥陰心包經', pinyin: 'Shǒu Jué Yīn Xīn Bāo Jīng', polarity: 'Yin', element: 'Fuego', organ: 'Pericardio (Zang)', hours: '19:00 – 21:00', pointsCount: 9, color: '#A54354', pair: 'TE', flow: 'Desde el tórax lateral al pezón, desciende por la línea media palmar del brazo hasta el dedo medio.', functions: 'Protege al Corazón, armoniza el tórax y el Estómago, calma el Shen.', keyPoints: ['PC6'] },
+      { code: 'TE', name: 'Triple Recalentador (San Jiao)', chinese: '手少陽三焦經', pinyin: 'Shǒu Shào Yáng Sān Jiāo Jīng', polarity: 'Yang', element: 'Fuego', organ: 'San Jiao (Fu)', hours: '21:00 – 23:00', pointsCount: 23, color: '#C46473', pair: 'PC', flow: 'Desde el anular, sube por el dorso del brazo, hombro y rodea la oreja hasta la ceja.', functions: 'Regula los tres calderos (Superior, Medio e Inferior) y el metabolismo de líquidos.', keyPoints: ['TE5'] },
+      { code: 'GB', name: 'Vesícula Biliar', chinese: '足少陽膽經', pinyin: 'Zú Shào Yáng Dǎn Jīng', polarity: 'Yang', element: 'Madera', organ: 'Vesícula Biliar (Fu)', hours: '23:00 – 01:00', pointsCount: 44, color: '#4E8663', pair: 'LR', flow: 'Desde el canto externo del ojo, recorre el lateral de cabeza, tronco y pierna hasta el 4.º dedo del pie.', functions: 'Almacena y excreta la bilis, gobierna la decisión y relaja tendones laterales.', keyPoints: ['GB20','GB21','GB34'] },
+      { code: 'LR', name: 'Hígado', chinese: '足厥陰肝經', pinyin: 'Zú Jué Yīn Gān Jīng', polarity: 'Yin', element: 'Madera', organ: 'Hígado (Zang)', hours: '01:00 – 03:00', pointsCount: 14, color: '#346346', pair: 'GB', flow: 'Desde el dedo gordo del pie, sube por el dorso del pie y cara medial de pierna hasta las costillas.', functions: 'Asegura el libre flujo del Qi, almacena la sangre, gobierna los tendones y se abre en los ojos.', keyPoints: ['LR3'] }
+    ];
+
+    const EXTRAORDINARY_VESSELS = [
+      { code: 'GV / DU', name: 'Du Mai (Vaso Gobernador)', chinese: '督脈', pinyin: 'Dū Mài', open: 'SI3', desc: 'Mar de todos los canales Yang. Recorre la línea media posterior; nutre columna y cerebro.' },
+      { code: 'CV / REN', name: 'Ren Mai (Vaso Concepción)', chinese: '任脈', pinyin: 'Rén Mài', open: 'LU7', desc: 'Mar de todos los canales Yin. Recorre la línea media anterior; clave en fertilidad, digestión y respiración.' },
+      { code: 'CHONG', name: 'Chong Mai (Vaso Penetrante)', chinese: '沖脈', pinyin: 'Chōng Mài', open: 'SP4', desc: 'Mar de la Sangre y de los 12 canales. Conecta Riñón y Estómago.' },
+      { code: 'DAI', name: 'Dai Mai (Vaso Cinturón)', chinese: '帶脈', pinyin: 'Dài Mài', open: 'GB41', desc: 'Único vaso horizontal que rodea la cintura uniendo canales superiores e inferiores.' },
+      { code: 'YINQIAO', name: 'Yin Qiao Mai', chinese: '陰蹻脈', pinyin: 'Yīn Qiāo Mài', open: 'KI6', desc: 'Regula el Yin en extremidades inferiores y el cierre palpebral (sueño).' },
+      { code: 'YANGQIAO', name: 'Yang Qiao Mai', chinese: '陽蹻脈', pinyin: 'Yáng Qiāo Mài', open: 'BL62', desc: 'Regula el Yang en extremidades inferiores y la apertura ocular.' },
+      { code: 'YINWEI', name: 'Yin Wei Mai', chinese: '陰維脈', pinyin: 'Yīn Wéi Mài', open: 'PC6', desc: 'Enlaza todos los canales Yin; armoniza el tórax y el interior.' },
+      { code: 'YANGWEI', name: 'Yang Wei Mai', chinese: '陽維脈', pinyin: 'Yáng Wéi Mài', open: 'TE5', desc: 'Enlaza todos los canales Yang; regula el exterior y las defensas (Wei Qi).' }
+    ];
+
+    const POINTS = [
+      { code: 'LU1', name: 'Palacio Central', pinyin: 'Zhōngfǔ', chinese: '中府', trans: 'Palacio del Centro', meridian: 'LU', type: 'Clásico', special: ['Mu anterior'], functions: ['Regular la respiración','Eliminar calor','Descender Qi'], location: 'Tórax anterolateral, 1 cun bajo la fosa infraclavicular, 6 cun laterales de la línea media.', anatomy: 'Pectoral mayor y menor; arteria/vena axilar.', nature: 'Punto Mu (Alarma) de Pulmón.', indications: 'Tos, opresión torácica, sibilancias, dolor de hombro anterior.', combos: 'LU1 + BL13; LU1 + LU5.', cautions: 'Precaución anatómica por cercanía al ápice pulmonar.', evidence: 'Tradicional / Evidencia limitada.', view: 'anterior', x: 38, y: 24, region: 'Tórax' },
+      { code: 'LU5', name: 'Pantano del Codo', pinyin: 'Chǐzé', chinese: '尺澤', trans: 'Pantano de un Pie', meridian: 'LU', type: 'Clásico', special: ['He','Shu antiguos'], functions: ['Eliminar calor','Regular la respiración','Relajar tendones'], location: 'Pliegue del codo, lado radial del tendón del bíceps braquial.', anatomy: 'Tendón del bíceps, vena cefálica, nervio radial.', nature: 'Punto He-Mar (Agua) de Pulmón.', indications: 'Tos con flema, dolor de codo, tensión en el brazo.', combos: 'LU5 + LI11; LU5 + ST40.', cautions: 'Evitar arteria braquial medial al tendón.', evidence: 'Conocimiento tradicional consolidado.', view: 'anterior', x: 28, y: 38, region: 'Extremidades Superiores' },
+      { code: 'LU7', name: 'Desfiladero Quebrado', pinyin: 'Lièquē', chinese: '列缺', trans: 'Secuencia Incompleta', meridian: 'LU', type: 'Clásico', special: ['Luo','Apertura'], functions: ['Eliminar viento','Regular la respiración','Desbloquear canales'], location: 'Antebrazo radial, 1,5 cun proximal al pliegue de la muñeca, sobre la apófisis estiloides del radio.', anatomy: 'Tendón braquiorradial y abductor largo del pulgar.', nature: 'Punto Luo y Apertura de Ren Mai.', indications: 'Congestión nasal, tos, rigidez de nuca, cefalea occipital.', combos: 'LU7 + KI6; LU7 + LI4.', cautions: 'Muy seguro para digitopresión suave.', evidence: 'Evidencia clínica moderada como apoyo sintomático en rinitis y cefaleas.', view: 'anterior', x: 23, y: 46, region: 'Extremidades Superiores' },
+      { code: 'LU9', name: 'Abismo Supremo', pinyin: 'Tàiyuān', chinese: '太淵', trans: 'Gran Abismo', meridian: 'LU', type: 'Clásico', special: ['Yuan','Shu antiguos','Influencia'], functions: ['Tonificar Qi','Regular la respiración','Nutrir Yin'], location: 'Extremo radial del pliegue anterior de la muñeca, lateral a la arteria radial.', anatomy: 'Arteria radial, tendón del flexor radial del carpo.', nature: 'Punto Yuan-Fuente y Hui de los vasos sanguíneos.', indications: 'Tos crónica, debilidad respiratoria, fatiga.', combos: 'LU9 + ST36; LU9 + SP3.', cautions: 'Evitar compresión fuerte sobre la arteria radial.', evidence: 'Uso tradicional muy extendido.', view: 'anterior', x: 21, y: 49, region: 'Extremidades Superiores' },
+      { code: 'LI4', name: 'Unión del Valle', pinyin: 'Hégǔ', chinese: '合谷', trans: 'Valle Unido', meridian: 'LI', type: 'Clásico', special: ['Yuan','Maestro'], functions: ['Eliminar viento','Regular Qi','Eliminar calor'], location: 'Dorso de la mano, entre 1.º y 2.º metacarpiano, punto medio del borde radial del 2.º metacarpiano.', anatomy: 'Primer interóseo dorsal, ramas del nervio radial.', nature: 'Punto Yuan-Fuente; comando de rostro y boca.', indications: 'Cefalea, tensión cervical, congestión nasal, estrés, dolor facial.', combos: 'LI4 + LR3 ("Las Cuatro Puertas"); LI4 + LI11.', cautions: 'CONTRAINDICADO EN EL EMBARAZO.', evidence: 'Evidencia clínica favorable en manejo complementario de dolor agudo y cefaleas.', view: 'posterior', x: 80, y: 52, region: 'Extremidades Superiores' },
+      { code: 'LI11', name: 'Estanque Curvo', pinyin: 'Qūchí', chinese: '曲池', trans: 'Estanque de la Curva', meridian: 'LI', type: 'Clásico', special: ['He','Shu antiguos'], functions: ['Eliminar calor','Eliminar viento','Desbloquear canales'], location: 'Extremo lateral del pliegue transversal del codo flexionado.', anatomy: 'Extensor radial largo del carpo, nervio radial.', nature: 'Punto He-Mar (Tierra) de Intestino Grueso.', indications: 'Sensación de calor, epicondilitis, rigidez de hombro.', combos: 'LI11 + LI4; LI11 + SP10.', cautions: 'Evitar sobre inflamación aguda o heridas.', evidence: 'Evidencia clínica moderada en epicondilalgia lateral.', view: 'posterior', x: 72, y: 37, region: 'Extremidades Superiores' },
+      { code: 'LI20', name: 'Bienvenida al Perfume', pinyin: 'Yíngxiāng', chinese: '迎香', trans: 'Acoger la Fragancia', meridian: 'LI', type: 'Clásico', special: [], functions: ['Eliminar viento','Desbloquear canales'], location: 'Surco nasolabial, al nivel del punto medio del borde lateral del ala nasal.', anatomy: 'Elevador del labio superior y ala nasal.', nature: 'Cruce con canal de Estómago.', indications: 'Congestión nasal, rinitis, sinusitis leve.', combos: 'LI20 + EX-HN3 + LI4.', cautions: 'Presión suave en digitopresión.', evidence: 'Evidencia clínica prometedora en rinitis alérgica.', view: 'anterior', x: 48.5, y: 12.5, region: 'Cabeza y Rostro' },
+      { code: 'ST25', name: 'Pivote Celestial', pinyin: 'Tiānshū', chinese: '天樞', trans: 'Eje del Cielo', meridian: 'ST', type: 'Clásico', special: ['Mu anterior'], functions: ['Regular digestión','Transformar humedad','Regular Qi'], location: 'Abdomen, 2 cun laterales del centro del ombligo.', anatomy: 'Músculo recto del abdomen.', nature: 'Punto Mu (Alarma) de Intestino Grueso.', indications: 'Distensión abdominal, estreñimiento, diarrea leve.', combos: 'ST25 + ST36 + CV12.', cautions: 'Evitar presión fuerte en embarazo o abdomen inflamado.', evidence: 'Evidencia clínica moderada en trastornos intestinales funcionales.', view: 'anterior', x: 46, y: 44, region: 'Abdomen' },
+      { code: 'ST36', name: 'Tres Millas del Pie', pinyin: 'Zúsānlǐ', chinese: '足三里', trans: 'Tres Distancias de la Pierna', meridian: 'ST', type: 'Clásico', special: ['He','Shu antiguos','Maestro'], functions: ['Tonificar Qi','Tonificar Sangre','Armonizar Estómago'], location: 'Cara anterolateral de la pierna, 3 cun bajo la rótula, 1 dedo lateral al borde tibial anterior.', anatomy: 'Tibial anterior, arteria tibial anterior, nervio peroneo profundo.', nature: 'Punto He-Mar (Tierra); comando del abdomen superior.', indications: 'Fatiga, digestión lenta, distensión gástrica, náuseas.', combos: 'ST36 + CV12 + PC6; ST36 + SP6.', cautions: 'Evitar sobre varices inflamadas o heridas.', evidence: 'Alta evidencia científica en investigación de náuseas y modulación neuroinmune.', view: 'anterior', x: 42, y: 74, region: 'Extremidades Inferiores' },
+      { code: 'ST40', name: 'Abundancia Próspera', pinyin: 'Fēnglóng', chinese: '豐隆', trans: 'Abundancia Generosa', meridian: 'ST', type: 'Clásico', special: ['Luo'], functions: ['Transformar humedad','Armonizar Estómago'], location: 'Cara anterolateral de la pierna, 8 cun bajo la rodilla, 2 dedos laterales al borde tibial.', anatomy: 'Extensor largo de los dedos y peroneo largo.', nature: 'Punto Luo; punto principal para transformar Flema.', indications: 'Pesadez corporal, mucosidad, mareos con pesadez.', combos: 'ST40 + SP9; ST40 + PC6.', cautions: 'Evitar lesiones locales.', evidence: 'Conocimiento tradicional muy consolidado.', view: 'anterior', x: 41, y: 80, region: 'Extremidades Inferiores' },
+      { code: 'SP6', name: 'Cruce de los Tres Yin', pinyin: 'Sānyīnjiāo', chinese: '三陰交', trans: 'Intersección de los Tres Yin', meridian: 'SP', type: 'Clásico', special: ['Reunión'], functions: ['Nutrir Yin','Tonificar Sangre','Regular ciclo menstrual','Calmar Shen'], location: 'Cara medial de la pierna, 3 cun sobre el maléolo interno, detrás del borde posterior de la tibia.', anatomy: 'Músculo sóleo, vena safena magna.', nature: 'Cruce de Bazo, Hígado y Riñón.', indications: 'Molestias menstruales, insomnio, fatiga, pesadez en piernas.', combos: 'SP6 + ST36; SP6 + HT7.', cautions: 'CONTRAINDICADO EN EL EMBARAZO.', evidence: 'Evidencia clínica moderada a favorable en dismenorrea primaria e insomnio.', view: 'anterior', x: 46, y: 86, region: 'Extremidades Inferiores' },
+      { code: 'SP9', name: 'Fuente del Montículo Yin', pinyin: 'Yīnlíngquán', chinese: '陰陵泉', trans: 'Manantial de la Colina Yin', meridian: 'SP', type: 'Clásico', special: ['He','Shu antiguos'], functions: ['Transformar humedad','Regular digestión'], location: 'Cara medial de la pierna, depresión inferior y posterior al cóndilo medial de la tibia.', anatomy: 'Gastrocnemio medial, vena safena magna.', nature: 'Punto He-Mar (Agua) de Bazo.', indications: 'Pesadez en piernas, retención leve de líquidos, dolor medial de rodilla.', combos: 'SP9 + ST40; SP9 + ST36.', cautions: 'Evitar en flebitis o edema agudo severo.', evidence: 'Tradicional / Evidencia limitada.', view: 'anterior', x: 46, y: 71, region: 'Extremidades Inferiores' },
+      { code: 'HT7', name: 'Puerta del Espíritu', pinyin: 'Shénmén', chinese: '神門', trans: 'Puerta del Shen', meridian: 'HT', type: 'Clásico', special: ['Yuan','Shu antiguos'], functions: ['Calmar Shen','Nutrir Yin','Tonificar Sangre'], location: 'Pliegue anterior de la muñeca, lado radial del tendón flexor cubital del carpo.', anatomy: 'Tendón flexor cubital del carpo, arteria y nervio cubital.', nature: 'Punto Yuan-Fuente y Shu-Arroyo (Tierra) de Corazón.', indications: 'Ansiedad, dificultad para dormir, inquietud mental.', combos: 'HT7 + PC6 + SP6; HT7 + EX-HN3.', cautions: 'Presión suave; no comprimir excesivamente el nervio cubital.', evidence: 'Evidencia clínica moderada en calidad del sueño y ansiedad leve.', view: 'anterior', x: 25, y: 49, region: 'Extremidades Superiores' },
+      { code: 'SI3', name: 'Arroyo Posterior', pinyin: 'Hòuxī', chinese: '後溪', trans: 'Arroyo de Atrás', meridian: 'SI', type: 'Clásico', special: ['Shu antiguos','Apertura'], functions: ['Desbloquear canales','Relajar tendones'], location: 'Borde cubital de la mano, proximal a la cabeza del 5.º metacarpiano, al final del pliegue palmar.', anatomy: 'Abductor del meñique, 5.º metacarpiano.', nature: 'Punto Apertura de Du Mai.', indications: 'Rigidez de cuello y espalda, dolor lumbar agudo.', combos: 'SI3 + BL62; SI3 + GB20.', cautions: 'Seguro en digitopresión.', evidence: 'Uso tradicional muy extendido.', view: 'posterior', x: 83, y: 50, region: 'Extremidades Superiores' },
+      { code: 'BL2', name: 'Reunión de Bambú', pinyin: 'Zǎnzhú', chinese: '攢竹', trans: 'Bambú Agrupado', meridian: 'BL', type: 'Clásico', special: [], functions: ['Eliminar viento','Eliminar calor'], location: 'Extremo medial de la ceja, sobre el canto interno del ojo.', anatomy: 'Músculo corrugador, nervio supraorbitario.', nature: 'Punto local para ojos y frente.', indications: 'Fatiga ocular, cefalea frontal, congestión sinusal.', combos: 'BL2 + EX-HN5 + LI4.', cautions: 'Nunca presionar el globo ocular.', evidence: 'Tradicional; útil en automasaje visual.', view: 'anterior', x: 48, y: 8.5, region: 'Cabeza y Rostro' },
+      { code: 'BL23', name: 'Shu de Riñón', pinyin: 'Shènshū', chinese: '腎俞', trans: 'Asentamiento del Riñón', meridian: 'BL', type: 'Clásico', special: ['Shu dorsales'], functions: ['Fortalecer Yang','Nutrir Yin'], location: 'Región lumbar, 1,5 cun laterales al borde inferior de L2.', anatomy: 'Erectores de la columna, fascia lumbar.', nature: 'Punto Shu dorsal de Riñón.', indications: 'Dolor lumbar crónico, fatiga, frío lumbar.', combos: 'BL23 + KI3; BL23 + BL40.', cautions: 'Evitar golpes o presión intensa en hernia aguda.', evidence: 'Evidencia clínica moderada en lumbalgia crónica.', view: 'posterior', x: 47, y: 48, region: 'Abdomen' },
+      { code: 'BL40', name: 'Centro de la Curva', pinyin: 'Wěizhōng', chinese: '委中', trans: 'Medio de la Flexión', meridian: 'BL', type: 'Clásico', special: ['He','Maestro'], functions: ['Desbloquear canales','Relajar tendones'], location: 'Punto medio del pliegue posterior de la rodilla (fosa poplítea).', anatomy: 'Fosa poplítea, nervio tibial y vasos poplíteos profundos.', nature: 'Punto He-Mar y comando de la espalda/lumbar.', indications: 'Dolor lumbar, rigidez de espalda.', combos: 'BL40 + BL23 + BL60.', cautions: 'Presión suave; evitar en trombosis o varices.', evidence: 'Evidencia clínica favorable en lumbalgia.', view: 'posterior', x: 44, y: 72, region: 'Extremidades Inferiores' },
+      { code: 'BL60', name: 'Montañas Kunlun', pinyin: 'Kūnlún', chinese: '崑崙', trans: 'Cordillera Kunlun', meridian: 'BL', type: 'Clásico', special: ['Shu antiguos'], functions: ['Desbloquear canales','Relajar tendones'], location: 'Depresión entre el maléolo lateral y el tendón de Aquiles.', anatomy: 'Tendón calcáneo, nervio sural.', nature: 'Punto Jing-Río (Fuego) de Vejiga.', indications: 'Dolor lumbar, rigidez cervical, molestias en talón.', combos: 'BL60 + KI3; BL60 + SI3.', cautions: 'CONTRAINDICADO EN EL EMBARAZO.', evidence: 'Uso tradicional muy extendido.', view: 'posterior', x: 42, y: 89, region: 'Extremidades Inferiores' },
+      { code: 'KI1', name: 'Fuente Burbujeante', pinyin: 'Yǒngquán', chinese: '湧泉', trans: 'Manantial que Brota', meridian: 'KI', type: 'Clásico', special: ['Shu antiguos'], functions: ['Nutrir Yin','Calmar Shen'], location: 'Planta del pie, depresión del tercio anterior entre el 2.º y 3.º metatarsiano.', anatomy: 'Aponeurosis plantar.', nature: 'Punto Jing-Pozo (Madera) de Riñón.', indications: 'Inquietud nocturna, dificultad para dormir, agotamiento.', combos: 'KI1 + HT7.', cautions: 'Evitar en heridas plantares o neuropatía severa.', evidence: 'Evidencia preliminar en automasaje plantar.', view: 'posterior', x: 45, y: 95, region: 'Extremidades Inferiores' },
+      { code: 'KI3', name: 'Gran Arroyo', pinyin: 'Tàixī', chinese: '太溪', trans: 'Corriente Suprema', meridian: 'KI', type: 'Clásico', special: ['Yuan','Shu antiguos'], functions: ['Nutrir Yin','Fortalecer Yang'], location: 'Cara medial del tobillo, entre el maléolo interno y el tendón de Aquiles.', anatomy: 'Arteria y vena tibial posterior, nervio tibial.', nature: 'Punto Yuan-Fuente de Riñón.', indications: 'Fatiga, debilidad lumbar, frío en extremidades.', combos: 'KI3 + BL23; KI3 + LU7.', cautions: 'Seguro en digitopresión suave.', evidence: 'Uso tradicional central en MTC.', view: 'anterior', x: 47, y: 89, region: 'Extremidades Inferiores' },
+      { code: 'PC6', name: 'Barrera Interna', pinyin: 'Nèiguān', chinese: '內關', trans: 'Paso Interior', meridian: 'PC', type: 'Clásico', special: ['Luo','Apertura'], functions: ['Armonizar Estómago','Calmar Shen','Regular Qi'], location: 'Cara anterior del antebrazo, 2 cun sobre el pliegue de la muñeca, entre los dos tendones centrales.', anatomy: 'Palmar largo, flexor radial del carpo, nervio mediano profundo.', nature: 'Punto Luo y Apertura de Yin Wei Mai.', indications: 'Náuseas, opresión torácica por estrés, ansiedad, insomnio.', combos: 'PC6 + ST36; PC6 + HT7.', cautions: 'Aflojar si produce hormigueo hacia los dedos.', evidence: 'Alta evidencia científica (OMS/Cochrane) para náuseas.', view: 'anterior', x: 23, y: 45, region: 'Extremidades Superiores' },
+      { code: 'TE5', name: 'Barrera Externa', pinyin: 'Wàiguān', chinese: '外關', trans: 'Paso Exterior', meridian: 'TE', type: 'Clásico', special: ['Luo','Apertura'], functions: ['Eliminar viento','Eliminar calor','Desbloquear canales'], location: 'Cara dorsal del antebrazo, 2 cun sobre el pliegue dorsal de la muñeca, entre radio y cúbito.', anatomy: 'Espacio interóseo, tendones extensores.', nature: 'Punto Luo y Apertura de Yang Wei Mai.', indications: 'Rigidez de hombro y cuello, cefalea temporal.', combos: 'TE5 + GB41; TE5 + LI4.', cautions: 'Seguro en digitopresión.', evidence: 'Evidencia clínica moderada en cefaleas.', view: 'posterior', x: 78, y: 45, region: 'Extremidades Superiores' },
+      { code: 'GB20', name: 'Estanque de los Vientos', pinyin: 'Fēngchí', chinese: '風池', trans: 'Estanque del Viento', meridian: 'GB', type: 'Clásico', special: [], functions: ['Eliminar viento','Desbloquear canales','Relajar tendones'], location: 'Nuca, bajo el hueso occipital, entre esternocleidomastoideo y trapecio.', anatomy: 'Triángulo suboccipital, nervio occipital mayor.', nature: 'Cruce con San Jiao y Yang Wei Mai.', indications: 'Tensión cervical, cefalea occipital, mareos leves.', combos: 'GB20 + LI4 + EX-HN5.', cautions: 'Presión suave hacia arriba y adelante.', evidence: 'Evidencia clínica favorable en cefalea tensional.', view: 'posterior', x: 47.5, y: 14, region: 'Cabeza y Rostro' },
+      { code: 'GB21', name: 'Pozo del Hombro', pinyin: 'Jiānjǐng', chinese: '肩井', trans: 'Pozo del Hombro', meridian: 'GB', type: 'Clásico', special: [], functions: ['Relajar tendones','Desbloquear canales'], location: 'Parte superior del hombro, punto medio entre C7 y el acromion.', anatomy: 'Músculo trapecio superior.', nature: 'Cruce con San Jiao, Estómago y Yang Wei Mai.', indications: 'Contracturas de hombros y trapecio, rigidez de nuca.', combos: 'GB21 + GB20 + LI4.', cautions: 'CONTRAINDICADO EN EL EMBARAZO.', evidence: 'Uso tradicional y en masoterapia muy extendido.', view: 'posterior', x: 38, y: 20, region: 'Tórax' },
+      { code: 'GB34', name: 'Fuente de la Colina Yang', pinyin: 'Yánglíngquán', chinese: '陽陵泉', trans: 'Manantial del Montículo Yang', meridian: 'GB', type: 'Clásico', special: ['He','Influencia'], functions: ['Relajar tendones','Desbloquear canales','Regular Qi'], location: 'Cara lateral de la pierna, depresión anterior e inferior a la cabeza del peroné.', anatomy: 'Músculo peroneo largo, nervio peroneo común.', nature: 'Punto He-Mar y Hui de los Tendones.', indications: 'Rigidez muscular, dolor lateral de rodilla.', combos: 'GB34 + ST36 + SP9.', cautions: 'Evitar hormigueo en la pierna lateral.', evidence: 'Evidencia en estudio para dolor miofascial.', view: 'anterior', x: 39, y: 71, region: 'Extremidades Inferiores' },
+      { code: 'LR3', name: 'Gran Asalto', pinyin: 'Tàichōng', chinese: '太衝', trans: 'Impulso Supremo', meridian: 'LR', type: 'Clásico', special: ['Yuan','Shu antiguos'], functions: ['Regular Qi','Movilizar Sangre','Calmar Shen'], location: 'Dorso del pie, depresión proximal a la unión del 1.º y 2.º metatarsiano.', anatomy: 'Arteria dorsal del pie.', nature: 'Punto Yuan-Fuente de Hígado.', indications: 'Estrés, irritabilidad, cefalea, molestias menstruales.', combos: 'LR3 + LI4 ("Las Cuatro Puertas").', cautions: 'Precaución con presión intensa en embarazo.', evidence: 'Evidencia moderada en estrés y dismenorrea.', view: 'anterior', x: 44, y: 92, region: 'Extremidades Inferiores' },
+      { code: 'CV12', name: 'Medio del Estómago', pinyin: 'Zhōngwǎn', chinese: '中脘', trans: 'Cavidad Central', meridian: 'REN', type: 'Clásico', special: ['Mu anterior','Influencia'], functions: ['Armonizar Estómago','Regular digestión'], location: 'Línea media abdominal, 4 cun por encima del ombligo.', anatomy: 'Línea alba.', nature: 'Punto Mu de Estómago y Hui de Vísceras Fu.', indications: 'Digestión lenta, distensión gástrica, náuseas.', combos: 'CV12 + ST36 + PC6.', cautions: 'Evitar presión fuerte tras comidas copiosas.', evidence: 'Evidencia moderada en dispepsia funcional.', view: 'anterior', x: 50, y: 38, region: 'Abdomen' },
+      { code: 'CV17', name: 'Centro del Pecho', pinyin: 'Dànzhōng', chinese: '膻中', trans: 'Altar Central', meridian: 'REN', type: 'Clásico', special: ['Mu anterior','Influencia'], functions: ['Regular la respiración','Regular Qi','Calmar Shen'], location: 'Línea media del esternón, a nivel del 4.º espacio intercostal.', anatomy: 'Esternón.', nature: 'Punto Mu de Pericardio y Hui del Qi.', indications: 'Opresión torácica por estrés, respiración superficial.', combos: 'CV17 + PC6 + LR3.', cautions: 'Solo presión suave circular.', evidence: 'Tradicional; útil en respiración consciente.', view: 'anterior', x: 50, y: 26, region: 'Tórax' },
+      { code: 'GV20', name: 'Cien Reuniones', pinyin: 'Bǎihuì', chinese: '百會', trans: 'Cien Convergencias', meridian: 'DU', type: 'Clásico', special: ['Reunión'], functions: ['Calmar Shen','Eliminar viento','Regular Qi'], location: 'Coronilla, línea media en la intersección con el ápice de las orejas.', anatomy: 'Aponeurosis epicraneal.', nature: 'Reunión de todos los canales Yang.', indications: 'Claridad mental, estrés, cefalea del vértice.', combos: 'GV20 + EX-HN3 + HT7.', cautions: 'Digitopresión muy suave.', evidence: 'Evidencia moderada en bienestar emocional.', view: 'anterior', x: 50, y: 4, region: 'Cabeza y Rostro' },
+      { code: 'EX-HN3', name: 'Yintang (Sello del Salón)', pinyin: 'Yìntáng', chinese: '印堂', trans: 'Sala del Sello', meridian: 'EXTRA', type: 'Extraordinario', special: [], functions: ['Calmar Shen','Eliminar viento'], location: 'Entrecejo, punto medio entre ambas cejas.', anatomy: 'Músculo prócer, hueso frontal.', nature: 'Punto extraordinario de cabeza.', indications: 'Estrés, ansiedad, dificultad para dormir, congestión nasal.', combos: 'EX-HN3 + HT7 + PC6.', cautions: 'Excelente para digitopresión suave.', evidence: 'Evidencia favorable para reducción de ansiedad leve.', view: 'anterior', x: 50, y: 8.5, region: 'Cabeza y Rostro' },
+      { code: 'EX-HN5', name: 'Taiyang (Gran Yang)', pinyin: 'Tàiyáng', chinese: '太陽', trans: 'Sol / Gran Yang', meridian: 'EXTRA', type: 'Extraordinario', special: [], functions: ['Eliminar viento','Eliminar calor'], location: 'En la sien, 1 cun posterior al punto medio entre ceja y canto externo del ojo.', anatomy: 'Músculo temporal.', nature: 'Punto extraordinario clásico.', indications: 'Cefalea temporal, fatiga ocular.', combos: 'EX-HN5 + GB20 + LI4.', cautions: 'Presión muy suave y circular.', evidence: 'Uso tradicional muy extendido.', view: 'anterior', x: 44.5, y: 9.5, region: 'Cabeza y Rostro' },
+      { code: 'EX-UE11', name: 'Shixuan', pinyin: 'Shíxuān', chinese: '十宣', trans: 'Diez Difusiones', meridian: 'EXTRA', type: 'Extraordinario', special: [], functions: ['Eliminar calor','Calmar Shen'], location: 'En las puntas de los diez dedos de las manos, a 0,1 cun de las uñas.', anatomy: 'Terminaciones nerviosas digitales.', nature: 'Puntos extraordinarios de extremidad superior.', indications: 'Tradicionalmente para calor extremo o entumecimiento digital.', combos: 'Referencia profesional.', cautions: 'Solo referencia educativa profesional.', evidence: 'Conocimiento tradicional.', view: 'anterior', x: 20, y: 52, region: 'Extremidades Superiores' }
+    ];
+
+    const AURICULAR_POINTS = [
+      { code: 'MA-TF1', name: 'Shen Men Auricular', pinyin: 'Ěr Shén Mén', loc: 'Vértice de la fosa triangular de la oreja.', uses: 'Calma mental, apoyo en estrés, ansiedad leve y descanso.' },
+      { code: 'MA-IC', name: 'Punto Cero (Zero Point)', pinyin: 'Líng Diǎn', loc: 'Escotadura de la raíz del hélix, centro geométrico de la oreja.', uses: 'Armonización general en auriculoterapia.' },
+      { code: 'MA-CO4', name: 'Estómago Auricular', pinyin: 'Wèi', loc: 'Alrededor de la raíz del hélix en la concha.', uses: 'Apoyo en digestión lenta y bienestar gástrico.' },
+      { code: 'MA-AH9', name: 'Columna Cervical Auricular', pinyin: 'Jǐngzhuī', loc: 'Tercio inferior del borde medial del antehélix.', uses: 'Referencia auricular para tensión cervical.' }
+    ];
+
+    const ATLAS_PATHS = {
+      anterior: [
+        { code: 'REN', color: '#C8A96A', d: 'M50,15 L50,52' },
+        { code: 'LU',  color: '#6F7A82', d: 'M38,24 L31,32 L27,39 L23,46 L21,49' },
+        { code: 'PC',  color: '#A54354', d: 'M40,28 L33,37 L27,43 L23,47 L22,52' },
+        { code: 'HT',  color: '#B84F42', d: 'M42,30 L35,38 L30,44 L25,49 L24,53' },
+        { code: 'ST',  color: '#C0923E', d: 'M46,12 L46,24 L46,44 L44,58 L42,74 L41,80 L43,92' },
+        { code: 'SP',  color: '#9E7630', d: 'M44,51 L46,64 L46,71 L46,86 L45,93' },
+        { code: 'LR',  color: '#346346', d: 'M47,51 L47,66 L46,78 L45,87 L44,92' },
+        { code: 'KI',  color: '#1B3B4B', d: 'M48.5,24 L48.5,48 L47.5,68 L47,89' },
+        { code: 'GB',  color: '#4E8663', d: 'M42,10 L40,22 L38,44 L39,58 L39,71 L40,86 L41,92' }
+      ],
+      posterior: [
+        { code: 'DU',  color: '#C8A96A', d: 'M50,4 L50,14 L50,24 L50,48 L50,53' },
+        { code: 'BL',  color: '#28566D', d: 'M47.5,14 L46,28 L47,48 L46,60 L44,72 L43,82 L42,89 L42,94' },
+        { code: 'GB',  color: '#4E8663', d: 'M47.5,14 L38,20 L37,38 L38,54 L39,70 L40,84' },
+        { code: 'LI',  color: '#8A96A0', d: 'M64,21 L69,30 L72,37 L77,46 L80,52' },
+        { code: 'TE',  color: '#C46473', d: 'M63,22 L68,32 L73,39 L78,45 L81,51' },
+        { code: 'SI',  color: '#CD6D60', d: 'M61,20 L65,28 L71,36 L77,44 L83,50' },
+        { code: 'KI',  color: '#1B3B4B', d: 'M46,72 L45,84 L45,95' }
+      ],
+      lateral: [
+        { code: 'GB',  color: '#4E8663', d: 'M51,9 L53,16 L51,26 L50,40 L51,54 L51,70 L50,86 L52,93' },
+        { code: 'TE',  color: '#C46473', d: 'M49,11 L52,18 L51,26 L47,38 L45,48' },
+        { code: 'ST',  color: '#C0923E', d: 'M45,12 L47,26 L46,44 L48,60 L47,74 L46,84 L44,93' },
+        { code: 'BL',  color: '#28566D', d: 'M53,8 L55,20 L55,44 L54,60 L53,74 L53,88 L55,94' },
+        { code: 'LU',  color: '#6F7A82', d: 'M48,22 L45,35 L43,47 L42,52' }
+      ]
+    };
+
+    const ATLAS_SILHOUETTES = {
+      anterior: `
+        <g fill="#F4EFE6" stroke="#8FA19A" stroke-width="0.65" stroke-linejoin="round">
+          <ellipse cx="50" cy="10" rx="5.6" ry="7.1" />
+          <path d="M47.3,16.5 L47.3,20.2 L52.7,20.2 L52.7,16.5" />
+          <path d="M36,21.5 C39,19.8 61,19.8 64,21.5 L61.5,47 C61,51 57.5,53.5 50,53.5 C42.5,53.5 39,51 38.5,47 Z" />
+          <path d="M36,21.5 L29,34 L21,49 C20,51 22.2,52.8 23.8,51 L31.5,37 L37.8,27.5" />
+          <path d="M64,21.5 L71,34 L79,49 C80,51 77.8,52.8 76.2,51 L68.5,37 L62.2,27.5" />
+          <path d="M40.5,51.5 L39,72 L40.5,93 C40.5,95.4 45.2,95.4 45.4,93 L47,72 L49.2,53.5" />
+          <path d="M59.5,51.5 L61,72 L59.5,93 C59.5,95.4 54.8,95.4 54.6,93 L53,72 L50.8,53.5" />
+        </g>
+        <path d="M42,22 Q50,24.5 58,22" fill="none" stroke="#B7C2BD" stroke-width="0.45" />
+        <line x1="50" y1="21" x2="50" y2="52" stroke="#C8A96A" stroke-width="0.3" stroke-dasharray="1.2,1.2" opacity="0.6" />
+      `,
+      posterior: `
+        <g fill="#F4EFE6" stroke="#8FA19A" stroke-width="0.65" stroke-linejoin="round">
+          <ellipse cx="50" cy="10" rx="5.6" ry="7.1" />
+          <path d="M47.3,16.5 L47.3,20.2 L52.7,20.2 L52.7,16.5" />
+          <path d="M36,21.5 C39,19.8 61,19.8 64,21.5 L61.5,47 C61,51 57.5,53.5 50,53.5 C42.5,53.5 39,51 38.5,47 Z" />
+          <path d="M36,21.5 L29,34 L21,49 C20,51 22.2,52.8 23.8,51 L31.5,37 L37.8,27.5" />
+          <path d="M64,21.5 L71,34 L79,49 C80,51 77.8,52.8 76.2,51 L68.5,37 L62.2,27.5" />
+          <path d="M40.5,51.5 L39,72 L40.5,93 C40.5,95.4 45.2,95.4 45.4,93 L47,72 L49.2,53.5" />
+          <path d="M59.5,51.5 L61,72 L59.5,93 C59.5,95.4 54.8,95.4 54.6,93 L53,72 L50.8,53.5" />
+        </g>
+        <path d="M42,25 Q45,32 43,35 M58,25 Q55,32 57,35" fill="none" stroke="#B7C2BD" stroke-width="0.45" />
+        <line x1="50" y1="17" x2="50" y2="52" stroke="#C8A96A" stroke-width="0.35" stroke-dasharray="1.2,1.2" opacity="0.65" />
+      `,
+      lateral: `
+        <g fill="#F4EFE6" stroke="#8FA19A" stroke-width="0.65" stroke-linejoin="round">
+          <path d="M49,3 C53.5,3 55.5,6.8 55.5,10.5 C55.5,13.5 53.5,16 52,17 L52,20 C54.5,21 56,24 55.5,31 C55,37 54,43 54.5,48 C55,52 54.5,57 53.5,72 C53,80 53.5,87 54,92.5 L42,93.5 C41.5,91.8 43.5,90.5 46,90 L47,72 C47,63 45.5,54 46,47 C44.5,40 44,32 45,25 C45.5,22 46.5,20.5 47.5,20 L47.5,17 C45.5,16.5 44.5,14.5 44.5,12.5 C44,12 43.5,11 44.5,10 C44.5,6.5 45.8,3 49,3 Z" />
+          <path d="M49,22 C51.5,23 52.5,26 51.5,31 L48.5,44 L45,51" fill="none" stroke="#8FA19A" stroke-width="0.65" />
+        </g>
+        <circle cx="51" cy="10.8" r="1.2" fill="none" stroke="#B7C2BD" stroke-width="0.4" />
+      `
+    };
+
+    const LATERAL_POINTS = [
+      { code: 'GB20', x: 53.5, y: 14.5 }, { code: 'GB21', x: 50.5, y: 20 }, { code: 'TE5', x: 45.5, y: 45.5 },
+      { code: 'ST36', x: 46.5, y: 74 }, { code: 'GB34', x: 51, y: 71 }, { code: 'BL40', x: 53.5, y: 72 },
+      { code: 'BL60', x: 53, y: 89 }, { code: 'LR3', x: 44.5, y: 92 }, { code: 'LI4', x: 44, y: 50 }
+    ];
+
+    const SELF_CARE_CATEGORIES = [
+      { id: 'estres', title: 'Relajación y estrés', icon: 'wind', color: '#3E7354', desc: 'Calma la agitación mental y libera la tensión acumulada.', exercises: [
+        { point: 'EX-HN3', duration: 90, freq: '1–2 veces al día', posture: 'Sentado con hombros relajados.', steps: 'Presiona suavemente el entrecejo en círculos lentos mientras inhalas en 4 y exhalas en 6.', caution: 'Evitar sobre heridas o irritación local.' },
+        { point: 'PC6', duration: 60, freq: 'Según necesidad', posture: 'Antebrazo apoyado cómodamente.', steps: 'Mide 3 dedos desde el pliegue de la muñeca hacia el codo y presiona entre los dos tendones.', caution: 'Aflojar si sientes hormigueo.' }
+      ]},
+      { id: 'sueno', title: 'Descanso y sueño', icon: 'moon', color: '#28566D', desc: 'Rutina nocturna suave para favorecer el sosiego.', exercises: [
+        { point: 'HT7', duration: 90, freq: 'Antes de dormir', posture: 'Recostado o sentado.', steps: 'Ubica la depresión en el borde interno del pliegue de la muñeca (lado del meñique). Presión suave.', caution: 'Nunca dolorosa.' },
+        { point: 'KI1', duration: 60, freq: 'Noche', posture: 'Sentado cruzando el tobillo.', steps: 'Masajea con el pulgar el hoyuelo del tercio anterior de la planta del pie.', caution: 'Evitar si hay heridas o neuropatía.' }
+      ]},
+      { id: 'cervical', title: 'Tensión cervical', icon: 'activity', color: '#4E8663', desc: 'Alivia la rigidez de cuello y hombros.', exercises: [
+        { point: 'GB20', duration: 60, freq: 'Cada 3–4 horas', posture: 'Sentado, manos detrás de la cabeza.', steps: 'Apoya los pulgares bajo la base del cráneo a ambos lados. Presiona suave hacia arriba.', caution: 'Sin movimientos bruscos.' },
+        { point: 'LI4', duration: 60, freq: '1–2 veces al día', posture: 'Manos relajadas.', steps: 'Presiona el músculo entre pulgar e índice hacia el hueso del índice.', caution: 'CONTRAINDICADO en el embarazo.' }
+      ]},
+      { id: 'cansancio', title: 'Cansancio y vitalidad', icon: 'sun', color: '#C0923E', desc: 'Estimula suavemente la energía vital.', exercises: [
+        { point: 'ST36', duration: 90, freq: 'Mañana o tarde', posture: 'Sentado con pies apoyados.', steps: 'Cuatro dedos bajo la rótula, un dedo lateral al borde tibial. Presión rítmica.', caution: 'Evitar sobre varices inflamadas.' }
+      ]},
+      { id: 'digestivo', title: 'Digestión leve', icon: 'coffee', color: '#9E7630', desc: 'Acompaña pesadez o náuseas leves.', exercises: [
+        { point: 'PC6', duration: 90, freq: 'Ante náuseas', posture: 'Sentado respirando lento.', steps: 'Presiona suavemente a 3 dedos del pliegue de la muñeca en ambos brazos.', caution: 'Si hay fiebre o vómitos persistentes, consultar médico.' },
+        { point: 'CV12', duration: 60, freq: '30 min post-comida', posture: 'Recostado sin ropa ajustada.', steps: 'Círculos suaves en sentido horario con la palma tibia sobre el estómago.', caution: 'Evitar en embarazo o dolor agudo.' }
+      ]}
+    ];
+
+    const PROTOCOLS = [
+      { system: 'Musculoesquelético', title: 'Dolor y tensión cervical', goal: 'Relajar musculatura y desbloquear cuello y hombro.', imbalance: 'Estancamiento de Qi Shao Yang / Tai Yang.', mainPoints: ['GB20','GB21','LI4'], compPoints: ['SI3','BL60'], patterns: 'Estrés (Hígado) vs. frío/postura (Tai Yang).', evidence: 'Evidencia moderada a favorable.', referral: 'Derivar ante pérdida de fuerza, hormigueo severo, fiebre o trauma.' },
+      { system: 'Musculoesquelético', title: 'Dolor lumbar crónico', goal: 'Fortalecer zona lumbar y desbloquear canal de Vejiga.', imbalance: 'Deficiencia de Qi/Yang de Riñón o estancamiento local.', mainPoints: ['BL23','BL40','BL60'], compPoints: ['KI3','SI3'], patterns: 'Dolor sordo que mejora con calor vs. dolor agudo rígido.', evidence: 'Alta evidencia científica como complemento en lumbalgia crónica.', referral: 'Urgencia ante pérdida de control de esfínteres o debilidad progresiva.' },
+      { system: 'Digestivo', title: 'Náuseas y digestión lenta', goal: 'Armonizar el Estómago y descender el Qi.', imbalance: 'Qi rebelde de Estómago o debilidad de Bazo.', mainPoints: ['PC6','ST36','CV12'], compPoints: ['ST25','SP9'], patterns: 'Con pesadez (Humedad) vs. con ardor (Calor).', evidence: 'Alta evidencia científica para PC6 en náuseas.', referral: 'Derivar ante dolor abdominal intenso, fiebre o vómitos con sangre.' },
+      { system: 'Nervioso y Emocional', title: 'Estrés, ansiedad leve e insomnio', goal: 'Calmar el Shen y regular Qi de Hígado.', imbalance: 'Estancamiento de Qi o deficiencia de Yin/Sangre de Corazón.', mainPoints: ['HT7','PC6','EX-HN3'], compPoints: ['LR3','SP6','GV20'], patterns: 'Dificultad para conciliar vs. despertares frecuentes.', evidence: 'Evidencia moderada para sueño y ansiedad leve.', referral: 'Evaluación médica/psicológica ante depresión severa.' },
+      { system: 'Respiratorio', title: 'Congestión nasal y rinitis', goal: 'Despejar vías nasales y dispersar viento.', imbalance: 'Invasión externa en canal de Pulmón.', mainPoints: ['LI20','EX-HN3','LI4'], compPoints: ['LU7','GB20'], patterns: 'Secreción clara (Frío) vs. espesa (Calor).', evidence: 'Evidencia prometedora en rinitis alérgica.', referral: 'Derivar ante dificultad respiratoria o fiebre alta.' },
+      { system: 'Salud Femenina', title: 'Molestias menstruales', goal: 'Movilizar Qi y Sangre y aliviar espasmos.', imbalance: 'Estancamiento de Qi/Sangre o frío en útero.', mainPoints: ['SP6','LR3','ST36'], compPoints: ['ST25','LI4'], patterns: 'Mejora con calor (Frío) vs. tensión previa (Qi).', evidence: 'Evidencia moderada a favorable en dismenorrea.', referral: 'Evaluación ginecológica ante sangrado abundante o dolor severo.' }
+    ];
+
+    const ACADEMY_QUIZ = [
+      { q: '¿Cuál es el horario máximo del meridiano de Pulmón (LU)?', options: ['03:00 – 05:00', '07:00 – 09:00', '11:00 – 13:00', '19:00 – 21:00'], a: 0 },
+      { q: '¿Qué punto se conoce como "Cruce de los Tres Yin" y está contraindicado en embarazo?', options: ['ST36', 'SP6', 'PC6', 'LU7'], a: 1 },
+      { q: '¿Qué punto tiene mayor evidencia científica para el alivio complementario de náuseas?', options: ['LI20', 'BL60', 'PC6', 'GB21'], a: 2 },
+      { q: 'En Cinco Elementos, ¿qué emoción se asocia tradicionalmente al Hígado (Madera)?', options: ['Tristeza', 'Miedo', 'Preocupación', 'Ira y frustración'], a: 3 },
+      { q: '¿Qué par conforma "Las Cuatro Puertas" para movilizar el Qi?', options: ['LU7 + KI6', 'LI4 + LR3', 'ST36 + SP6', 'HT7 + PC6'], a: 1 }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let currentView = 'inicio';
+    let selectedMeridian = 'LU';
+    let atlasViewMode = 'anterior';
+    let atlasActiveMeridians = ['LU','LI','ST','SP','HT','PC','SI','BL','KI','TE','GB','LR','REN','DU','EXTRA'];
+    let atlasRegion = 'Todas';
+    let atlasZoom = 1;
+    let atlasShowLabels = true;
+    let atlasShowPaths = true;
+    let atlasHighlightedMeridian = null;
+    let pointFilterMeridian = 'Todos';
+    let pointFilterType = 'Todos';
+    let pointFilterSpecial = 'Todas';
+    let pointSearchQuery = '';
+    let activeTimer = null;
+    let timerSeconds = 0;
+    let chatHistory = [
+      { role: 'assistant', text: '¡Hola! Soy el Asistente Educativo de Acupuntura Integral. Pregúntame por cualquier punto OMS (ej: LI4, PC6, ST36), meridiano o rutina segura de digitopresión.\n\n*Diferenciaré siempre entre teoría tradicional, evidencia científica y precauciones de seguridad.*' }
+    ];
+
+    // =========================================================================
+    // NAVIGATION & HELPERS
+    // =========================================================================
+    function navigate(view) {
+      currentView = view;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === view) {
+          btn.classList.add('bg-jade-deep', 'text-warm', 'shadow-sm');
+          btn.classList.remove('text-jade-deep/80');
+        } else {
+          btn.classList.remove('bg-jade-deep', 'text-warm', 'shadow-sm');
+          btn.classList.add('text-jade-deep/80');
+        }
+      });
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i> <span>${msg}</span>`;
+      t.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function getPoint(code) { return POINTS.find(p => p.code === code); }
+
+    function openPointModal(code) {
+      const p = getPoint(code);
+      if (!p) return;
+      const m = MERIDIANS.find(x => x.code === p.meridian);
+      document.getElementById('point-modal-header').innerHTML = `
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold text-jade-dark">${p.code}</span>
+            <span class="text-xs text-warm/80">${m ? m.name + ' (' + m.element + ')' : (p.meridian === 'EXTRA' ? 'Punto Extraordinario' : p.meridian)}</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold leading-tight">${p.name}</h3>
+          <p class="text-xs text-gold/90 italic">${p.pinyin} · ${p.chinese} — "${p.trans}"</p>
+        </div>
+        <button onclick="closePointModal()" class="p-2 rounded-full hover:bg-white/10 text-warm"><i data-lucide="x" class="w-5 h-5"></i></button>
+      `;
+      document.getElementById('point-modal-body').innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-beige/70 subtle-border">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-jade mb-1">Localización anatómica (cun)</p>
+            <p class="text-jade-deep/90 leading-relaxed">${p.location}</p>
+            <p class="text-xs text-stone mt-2"><strong>Referencias:</strong> ${p.anatomy}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-jade-soft/70 subtle-border">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-jade mb-1">Naturaleza y clasificaciones</p>
+            <p class="text-jade-deep/90 leading-relaxed mb-2">${p.nature}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.special.length ? p.special.map(s => `<span class="px-2 py-0.5 rounded-full bg-jade-deep text-warm text-[11px]">${s}</span>`).join('') : '<span class="text-xs text-stone italic">Punto clásico</span>'}
+            </div>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white subtle-border">
+          <p class="text-[11px] uppercase tracking-wider font-semibold text-jade mb-1.5">Funciones tradicionales MTC</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">${p.functions.map(f => `<span class="px-2.5 py-1 rounded-full bg-gold-soft text-jade-deep text-xs font-medium">${f}</span>`).join('')}</div>
+          <p class="text-xs text-jade-deep/90"><strong>Indicaciones tradicionales:</strong> ${p.indications}</p>
+          <p class="text-xs text-jade-deep/90 mt-2"><strong>Combinaciones frecuentes:</strong> ${p.combos}</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-amber-800 mb-1 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Precauciones y seguridad</p>
+            <p class="text-xs text-amber-900 leading-relaxed">${p.cautions}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-sky-800 mb-1 flex items-center gap-1.5"><i data-lucide="microscope" class="w-3.5 h-3.5"></i> Evidencia científica</p>
+            <p class="text-xs text-sky-900 leading-relaxed">${p.evidence}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('point-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePointModal() { document.getElementById('point-modal').classList.add('hidden'); }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+    function renderView() {
+      const main = document.getElementById('app-main');
+      main.className = 'flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 fade-in';
+      if (currentView === 'inicio') renderHome(main);
+      else if (currentView === 'atlas') renderAtlas(main);
+      else if (currentView === 'meridianos') renderMeridians(main);
+      else if (currentView === 'puntos') renderPoints(main);
+      else if (currentView === 'autoayuda') renderSelfCare(main);
+      else if (currentView === 'protocolos') renderProtocols(main);
+      else if (currentView === 'fundamentos') renderFoundations(main);
+      else if (currentView === 'academia') renderAcademy(main);
+      else if (currentView === 'fichas') renderRecords(main);
+      else if (currentView === 'asistente') renderAssistant(main);
+      lucide.createIcons();
+    }
+
+    // 1. HOME
+    function renderHome(container) {
+      container.innerHTML = `
+        <section class="relative overflow-hidden rounded-3xl bg-jade-deep text-warm p-7 sm:p-12 shadow-xl border border-gold/30 mb-8">
+          <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-jade/30 blur-3xl"></div>
+          <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-gold/15 blur-3xl"></div>
+          <div class="relative z-10 max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/30 text-gold text-xs font-medium mb-4">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Nomenclatura Internacional OMS · Edición Educativa
+            </span>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+              Sabiduría ancestral de la <span class="text-gold italic">Medicina Tradicional China</span>
+            </h1>
+            <p class="text-warm/80 text-sm sm:text-base leading-relaxed mb-6">
+              Explora los 12 meridianos principales, 8 vasos extraordinarios, atlas anatómico interactivo de 3 vistas, base de puntos OMS, protocolos de referencia y rutinas seguras de digitopresión.
+            </p>
+            <div class="relative max-w-xl">
+              <i data-lucide="search" class="w-5 h-5 text-stone absolute left-4 top-3.5"></i>
+              <input id="home-search" oninput="handleHomeSearch(this.value)" type="text" placeholder="Buscar punto (LI4, ST36, PC6), meridiano, síntoma o función..."
+                class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-warm text-jade-deep placeholder-stone text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-gold" />
+              <div id="home-search-results" class="hidden absolute left-0 right-0 mt-2 bg-warm rounded-2xl shadow-2xl border border-jade-deep/10 max-h-80 overflow-y-auto z-30 text-jade-deep divide-y divide-jade-deep/5"></div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button onclick="navigate('atlas')" class="px-5 py-2.5 rounded-full bg-gold text-jade-dark text-xs font-bold hover:bg-gold-soft transition shadow-md flex items-center gap-2">
+                <i data-lucide="user" class="w-4 h-4"></i> Abrir Atlas Anatómico Interactivo
+              </button>
+              <button onclick="navigate('autoayuda')" class="px-5 py-2.5 rounded-full bg-white/10 border border-warm/30 text-warm text-xs font-semibold hover:bg-white/20 transition flex items-center gap-2">
+                <i data-lucide="hand" class="w-4 h-4"></i> ¿Qué necesitas aliviar hoy?
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+          ${[
+            { id: 'atlas', title: 'Atlas Interactivo', sub: 'Anterior, posterior y lateral', icon: 'user', badge: 'Destacado' },
+            { id: 'meridianos', title: '12 Meridianos', sub: 'Y 8 vasos extraordinarios', icon: 'git-branch', badge: 'Reloj 24h' },
+            { id: 'puntos', title: 'Base de Puntos', sub: 'Clásicos, extra y auricular', icon: 'database', badge: 'OMS' },
+            { id: 'autoayuda', title: 'Autoayuda', sub: 'Digitopresión con timer', icon: 'hand', badge: 'No invasivo' },
+            { id: 'protocolos', title: 'Protocolos', sub: 'Referencia clínica', icon: 'clipboard-list', badge: 'Educativo' },
+            { id: 'fundamentos', title: 'Fundamentos', sub: '5 Elementos y diagnóstico', icon: 'book-open', badge: 'Teoría MTC' },
+            { id: 'academia', title: 'Academia', sub: 'Niveles y quiz interactivo', icon: 'graduation-cap', badge: 'Progreso' },
+            { id: 'fichas', title: 'Fichas Locales', sub: 'Registro y PDF', icon: 'file-text', badge: 'CRUD' }
+          ].map(m => `
+            <button onclick="navigate('${m.id}')" class="text-left p-5 rounded-2xl bg-white subtle-border card-hover flex flex-col justify-between h-full">
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-jade-soft text-jade-deep flex items-center justify-center"><i data-lucide="${m.icon}" class="w-5 h-5"></i></div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-soft text-gold-dark">${m.badge}</span>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-bold text-jade-deep leading-snug">${m.title}</h3>
+                <p class="text-xs text-stone mt-0.5">${m.sub}</p>
+              </div>
+            </button>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    function handleHomeSearch(val) {
+      const box = document.getElementById('home-search-results');
+      const q = val.trim().toLowerCase();
+      if (!q) { box.classList.add('hidden'); return; }
+      const matches = POINTS.filter(p =>
+        p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) ||
+        p.pinyin.toLowerCase().includes(q) || p.indications.toLowerCase().includes(q) ||
+        p.functions.some(f => f.toLowerCase().includes(q)) || p.meridian.toLowerCase().includes(q)
+      ).slice(0, 7);
+      box.innerHTML = matches.length ? matches.map(p => `
+        <button onclick="openPointModal('${p.code}')" class="w-full text-left px-4 py-3 hover:bg-beige/60 transition flex items-center justify-between gap-3">
+          <div><span class="font-bold text-jade-deep text-sm">${p.code}</span> — <span class="text-sm font-medium">${p.name}</span> <span class="text-xs text-stone">(${p.pinyin})</span><p class="text-[11px] text-stone line-clamp-1">${p.indications}</p></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-jade shrink-0"></i>
+        </button>
+      `).join('') : `<div class="p-4 text-xs text-stone">Sin resultados para "${val}".</div>`;
+      box.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // 2. ATLAS ANATÓMICO INTERACTIVO
+    function renderAtlas(container) {
+      let visiblePoints = [];
+      if (atlasViewMode === 'lateral') {
+        visiblePoints = LATERAL_POINTS.map(lp => {
+          const base = getPoint(lp.code);
+          return base ? { ...base, x: lp.x, y: lp.y } : null;
+        }).filter(p => p && atlasActiveMeridians.includes(p.meridian));
+      } else {
+        visiblePoints = POINTS.filter(p => p.view === atlasViewMode && atlasActiveMeridians.includes(p.meridian) && (atlasRegion === 'Todas' || p.region === atlasRegion));
+      }
+      const paths = (ATLAS_PATHS[atlasViewMode] || []).filter(p => atlasActiveMeridians.includes(p.code));
+
+      container.innerHTML = `
+        <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-jade font-semibold">Atlas Anatómico Interactivo</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Cuerpo Humano, Recorridos y Puntos OMS</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${['anterior','posterior','lateral'].map(v => `
+              <button onclick="atlasViewMode='${v}'; renderView()" class="px-4 py-2 rounded-full text-xs font-semibold capitalize transition ${atlasViewMode===v ? 'bg-jade-deep text-warm shadow-sm' : 'bg-white subtle-border text-jade-deep'}">${v}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-5 subtle-border space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="atlasShowPaths=!atlasShowPaths; renderView()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ${atlasShowPaths ? 'bg-jade-deep text-warm border-jade-deep' : 'bg-warm text-jade-deep border-jade-deep/15'}">Recorridos: ${atlasShowPaths ? 'ON' : 'OFF'}</button>
+              <button onclick="atlasShowLabels=!atlasShowLabels; renderView()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ${atlasShowLabels ? 'bg-jade-deep text-warm border-jade-deep' : 'bg-warm text-jade-deep border-jade-deep/15'}">Etiquetas: ${atlasShowLabels ? 'ON' : 'OFF'}</button>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-jade-deep mb-2">Región corporal</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${['Todas','Cabeza y Rostro','Tórax','Abdomen','Extremidades Superiores','Extremidades Inferiores'].map(r => `
+                  <button onclick="atlasRegion='${r}'; renderView()" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${atlasRegion===r ? 'bg-gold text-jade-dark font-semibold' : 'bg-warm hover:bg-beige text-jade-deep'}">${r}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-semibold text-jade-deep">Meridianos</p>
+                <div class="flex gap-2 text-[10px]">
+                  <button onclick="atlasActiveMeridians=['LU','LI','ST','SP','HT','PC','SI','BL','KI','TE','GB','LR','REN','DU','EXTRA']; renderView()" class="text-jade font-semibold hover:underline">Mostrar todos</button>
+                  <button onclick="atlasActiveMeridians=['LU','LI','ST','SP','HT','PC','SI','BL','KI','TE','GB','LR']; renderView()" class="text-gold-dark font-semibold hover:underline">Solo principales</button>
+                  <button onclick="atlasActiveMeridians=[]; renderView()" class="text-stone hover:underline">Limpiar</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${['LU','LI','ST','SP','HT','PC','SI','BL','KI','TE','GB','LR','REN','DU','EXTRA'].map(c => {
+                  const active = atlasActiveMeridians.includes(c);
+                  const m = MERIDIANS.find(x => x.code === c);
+                  const col = m ? m.color : '#C8A96A';
+                  return `<button onmouseenter="atlasHighlightedMeridian='${c}'; renderAtlasHighlight()" onmouseleave="atlasHighlightedMeridian=null; renderAtlasHighlight()" onclick="toggleAtlasMeridian('${c}')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition flex items-center gap-1.5 ${active ? 'bg-jade-soft border-jade text-jade-deep' : 'bg-white border-jade-deep/10 text-stone opacity-50'}">
+                    <span class="w-2 h-2 rounded-full" style="background:${col}"></span>${c}
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-beige/70 text-xs text-stone">
+              Mostrando <strong>${visiblePoints.length}</strong> puntos y <strong>${atlasShowPaths ? paths.length : 0}</strong> recorridos en vista <strong>${atlasViewMode}</strong>.
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-3xl p-4 sm:p-6 subtle-border flex flex-col items-center justify-center relative min-h-[560px] overflow-hidden">
+            <div class="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-warm/90 backdrop-blur px-2.5 py-1.5 rounded-full subtle-border shadow-sm">
+              <button onclick="atlasZoom=Math.max(0.8, +(atlasZoom-0.2).toFixed(1)); updateAtlasZoom()" class="w-6 h-6 rounded-full hover:bg-beige flex items-center justify-center text-jade-deep font-bold">−</button>
+              <span id="atlas-zoom-label" class="text-[11px] font-semibold text-jade-deep w-10 text-center">${Math.round(atlasZoom*100)}%</span>
+              <button onclick="atlasZoom=Math.min(2, +(atlasZoom+0.2).toFixed(1)); updateAtlasZoom()" class="w-6 h-6 rounded-full hover:bg-beige flex items-center justify-center text-jade-deep font-bold">+</button>
+              <button onclick="atlasZoom=1; updateAtlasZoom()" class="text-[10px] px-2 py-0.5 rounded-full bg-jade-soft text-jade-deep font-semibold ml-1">Restablecer</button>
+            </div>
+            <div id="atlas-tooltip" class="hidden absolute top-4 left-4 z-20 max-w-xs px-3.5 py-2.5 rounded-2xl bg-jade-deep text-warm text-xs shadow-xl border border-gold/40 pointer-events-none"></div>
+            <div class="w-full overflow-auto flex items-center justify-center">
+              <svg id="atlas-svg" viewBox="0 0 100 100" class="w-full max-w-md h-auto transition-transform duration-200 origin-center" style="transform: scale(${atlasZoom});">
+                ${ATLAS_SILHOUETTES[atlasViewMode]}
+                ${atlasShowPaths ? paths.map(pt => `<path data-meridian="${pt.code}" d="${pt.d}" fill="none" stroke="${pt.color}" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" class="meridian-path meridian-path-active" />`).join('') : ''}
+                ${visiblePoints.map(p => {
+                  const m = MERIDIANS.find(x => x.code === p.meridian);
+                  const col = m ? m.color : '#C8A96A';
+                  return `<g class="cursor-pointer" onclick="openPointModal('${p.code}')" onmouseenter="showAtlasTooltip('${p.code}')" onmouseleave="hideAtlasTooltip()">
+                    <circle cx="${p.x}" cy="${p.y}" r="2.2" fill="${col}" stroke="#FAF7F2" stroke-width="0.6" />
+                    ${atlasShowLabels ? `<text x="${p.x}" y="${p.y - 2.9}" text-anchor="middle" font-size="2.2" font-weight="700" fill="#163A32">${p.code}</text>` : ''}
+                  </g>`;
+                }).join('')}
+                <text x="50" y="99" text-anchor="middle" font-size="2.4" fill="#6B7280">Vista ${atlasViewMode.toUpperCase()} · Esquema anatómico editorial</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateAtlasZoom() {
+      const svg = document.getElementById('atlas-svg');
+      const lbl = document.getElementById('atlas-zoom-label');
+      if (svg) svg.style.transform = `scale(${atlasZoom})`;
+      if (lbl) lbl.textContent = `${Math.round(atlasZoom * 100)}%`;
+    }
+    function showAtlasTooltip(code) {
+      const p = getPoint(code);
+      const t = document.getElementById('atlas-tooltip');
+      if (!p || !t) return;
+      t.innerHTML = `<div class="font-bold text-gold">${p.code} · ${p.name}</div><div class="text-[11px] opacity-85 italic">${p.pinyin} · Meridiano ${p.meridian}</div><div class="text-[10px] mt-1 opacity-90">Clic para ver ficha completa</div>`;
+      t.classList.remove('hidden');
+    }
+    function hideAtlasTooltip() { const t = document.getElementById('atlas-tooltip'); if (t) t.classList.add('hidden'); }
+    function renderAtlasHighlight() {
+      document.querySelectorAll('#atlas-svg .meridian-path').forEach(el => {
+        if (!atlasHighlightedMeridian) { el.setAttribute('opacity', '0.72'); el.setAttribute('stroke-width', '0.95'); }
+        else if (el.dataset.meridian === atlasHighlightedMeridian) { el.setAttribute('opacity', '1'); el.setAttribute('stroke-width', '1.8'); }
+        else { el.setAttribute('opacity', '0.18'); el.setAttribute('stroke-width', '0.7'); }
+      });
+    }
+    function toggleAtlasMeridian(code) {
+      if (atlasActiveMeridians.includes(code)) atlasActiveMeridians = atlasActiveMeridians.filter(x => x !== code);
+      else atlasActiveMeridians.push(code);
+      renderView();
+    }
+
+    // 3. MERIDIANS
+    function renderMeridians(container) {
+      const m = MERIDIANS.find(x => x.code === selectedMeridian) || MERIDIANS[0];
+      const elem = ELEMENTS[m.element];
+      container.innerHTML = `
+        <div class="mb-6">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Biblioteca de Meridianos</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">12 Canales Principales y 8 Vasos Extraordinarios</h1>
+        </div>
+        <div class="bg-white rounded-3xl p-5 subtle-border mb-6">
+          <div class="flex items-center gap-2 mb-3 text-xs font-semibold text-jade-deep"><i data-lucide="clock" class="w-4 h-4 text-gold-dark"></i> Reloj Energético de 24 Horas</div>
+          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+            ${MERIDIANS.map(x => `
+              <button onclick="selectedMeridian='${x.code}'; renderView()" class="p-2.5 rounded-2xl text-left border transition ${x.code === selectedMeridian ? 'bg-jade-deep text-warm border-jade-deep shadow-md' : 'bg-warm hover:bg-beige border-jade-deep/10 text-jade-deep'}">
+                <div class="flex items-center justify-between"><span class="text-xs font-bold">${x.code}</span><span class="w-2.5 h-2.5 rounded-full" style="background:${x.color}"></span></div>
+                <p class="text-[11px] font-medium truncate mt-0.5">${x.name}</p>
+                <p class="text-[10px] opacity-75">${x.hours}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 subtle-border mb-8 border-t-4" style="border-top-color:${m.color}">
+          <div class="flex flex-col md:flex-row justify-between gap-4 mb-5">
+            <div>
+              <div class="flex flex-wrap gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold text-warm" style="background:${m.color}">${m.code}</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-beige text-jade-deep">${m.polarity}</span>
+                <span class="px-3 py-1 rounded-full text-xs" style="background:${elem.bg}; color:${elem.color}">${m.element}</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-gold-soft text-gold-dark">${m.pointsCount} puntos OMS</span>
+              </div>
+              <h2 class="font-display text-3xl font-bold text-jade-deep">Meridiano de ${m.name}</h2>
+              <p class="text-sm text-stone italic">${m.chinese} · ${m.pinyin}</p>
+            </div>
+            <div class="bg-warm rounded-2xl p-4 subtle-border text-xs space-y-1 shrink-0">
+              <p><strong>Órgano:</strong> ${m.organ}</p><p><strong>Horario:</strong> ${m.hours}</p><p><strong>Acoplado:</strong> ${m.pair}</p>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4 text-xs mb-4">
+            <div class="p-4 rounded-2xl bg-warm subtle-border"><strong class="text-jade block mb-1">Recorrido</strong>${m.flow}</div>
+            <div class="p-4 rounded-2xl bg-jade-soft/60 subtle-border"><strong class="text-jade block mb-1">Funciones tradicionales</strong>${m.functions}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs"><strong class="text-jade-deep">Puntos clave:</strong> ${m.keyPoints.map(c => `<button onclick="openPointModal('${c}')" class="px-3 py-1 rounded-full bg-jade-deep text-gold font-semibold hover:bg-jade">${c}</button>`).join('')}</div>
+        </div>
+        <h2 class="font-display text-2xl font-bold text-jade-deep mb-4">Los 8 Vasos Extraordinarios</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${EXTRAORDINARY_VESSELS.map(v => `
+            <div class="bg-white rounded-2xl p-5 subtle-border">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-soft text-gold-dark">${v.code} · Apertura: ${v.open}</span>
+              <h3 class="font-display text-xl font-bold text-jade-deep mt-2">${v.name}</h3>
+              <p class="text-[11px] text-stone italic mb-2">${v.chinese} · ${v.pinyin}</p>
+              <p class="text-xs text-jade-deep/85 leading-relaxed">${v.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 4. POINTS DATABASE
+    function renderPoints(container) {
+      const q = pointSearchQuery.toLowerCase();
+      const filtered = POINTS.filter(p => {
+        if (pointFilterMeridian !== 'Todos' && p.meridian !== pointFilterMeridian) return false;
+        if (pointFilterType !== 'Todos' && p.type !== pointFilterType) return false;
+        if (pointFilterSpecial !== 'Todas' && !p.special.includes(pointFilterSpecial)) return false;
+        if (q && !(p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.pinyin.toLowerCase().includes(q) || p.indications.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      container.innerHTML = `
+        <div class="mb-6">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Base de Datos OMS y Extraordinarios</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Puntos de Acupuntura</h1>
+        </div>
+        <div class="bg-white rounded-3xl p-5 subtle-border mb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <input type="text" value="${pointSearchQuery}" oninput="pointSearchQuery=this.value; renderView()" placeholder="Buscar código, nombre o síntoma..." class="px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15" />
+          <select onchange="pointFilterMeridian=this.value; renderView()" class="px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15">
+            ${['Todos','LU','LI','ST','SP','HT','SI','BL','KI','PC','TE','GB','LR','REN','DU','EXTRA'].map(m => `<option value="${m}" ${pointFilterMeridian===m?'selected':''}>Meridiano: ${m}</option>`).join('')}
+          </select>
+          <select onchange="pointFilterType=this.value; renderView()" class="px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15">
+            ${['Todos','Clásico','Extraordinario'].map(t => `<option value="${t}" ${pointFilterType===t?'selected':''}>Categoría: ${t}</option>`).join('')}
+          </select>
+          <select onchange="pointFilterSpecial=this.value; renderView()" class="px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15">
+            ${['Todas','Yuan','Luo','Shu dorsales','Mu anterior','He','Shu antiguos','Apertura','Reunión','Maestro','Influencia'].map(s => `<option value="${s}" ${pointFilterSpecial===s?'selected':''}>Clasificación: ${s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+          ${filtered.map(p => `
+            <button onclick="openPointModal('${p.code}')" class="text-left p-5 rounded-2xl bg-white subtle-border card-hover flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-jade-deep text-gold text-xs font-bold">${p.code}</span>
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-beige text-jade-deep">${p.type} · ${p.meridian}</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-jade-deep">${p.name}</h3>
+                <p class="text-[11px] text-stone italic">${p.pinyin} · ${p.chinese}</p>
+                <p class="text-xs text-jade-deep/85 mt-2 line-clamp-2">${p.indications}</p>
+              </div>
+              <div class="flex flex-wrap gap-1 pt-2">${p.special.map(s => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-jade-soft text-jade-deep">${s}</span>`).join('')}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div class="bg-beige rounded-3xl p-6 gold-border">
+          <h2 class="font-display text-2xl font-bold text-jade-deep mb-1">Puntos Auriculares (Microsistema independiente)</h2>
+          <p class="text-xs text-stone mb-4">Diferenciados explícitamente de la nomenclatura corporal clásica OMS.</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${AURICULAR_POINTS.map(a => `
+              <div class="bg-warm rounded-2xl p-4 subtle-border text-xs">
+                <span class="font-bold text-jade-deep">${a.code}</span>
+                <p class="font-semibold text-jade-deep mt-0.5">${a.name}</p>
+                <p class="text-[11px] text-stone italic mb-1">${a.pinyin}</p>
+                <p class="text-stone">${a.loc} — ${a.uses}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. SELF-CARE
+    function renderSelfCare(container) {
+      container.innerHTML = `
+        <div class="mb-6">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Autoayuda y Digitopresión No Invasiva</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">¿Qué necesitas aliviar hoy?</h1>
+          <p class="text-xs text-stone mt-1">No presiones sobre heridas, inflamación aguda ni zonas contraindicadas en el embarazo.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+          ${SELF_CARE_CATEGORIES.map(cat => `
+            <button onclick="selectSelfCareCat('${cat.id}')" class="text-left p-4 rounded-2xl bg-white subtle-border card-hover flex flex-col gap-2">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-warm" style="background:${cat.color}"><i data-lucide="${cat.icon}" class="w-4 h-4"></i></div>
+              <p class="font-semibold text-sm text-jade-deep">${cat.title}</p>
+            </button>
+          `).join('')}
+        </div>
+        <div id="selfcare-panel"></div>
+      `;
+      selectSelfCareCat('estres');
+    }
+    function selectSelfCareCat(id) {
+      const cat = SELF_CARE_CATEGORIES.find(c => c.id === id) || SELF_CARE_CATEGORIES[0];
+      document.getElementById('selfcare-panel').innerHTML = `
+        <div class="bg-white rounded-3xl p-6 subtle-border">
+          <h2 class="font-display text-2xl font-bold text-jade-deep mb-1">${cat.title}</h2>
+          <p class="text-xs text-stone mb-5">${cat.desc}</p>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${cat.exercises.map((ex, i) => {
+              const p = getPoint(ex.point);
+              return `
+                <div class="p-5 rounded-2xl bg-warm subtle-border flex flex-col justify-between gap-4 text-xs">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <button onclick="openPointModal('${ex.point}')" class="px-2.5 py-0.5 rounded-full bg-jade-deep text-gold font-bold">${ex.point} · ${p.name}</button>
+                      <span class="text-stone">${ex.duration}s · ${ex.freq}</span>
+                    </div>
+                    <p class="mb-1"><strong>Postura:</strong> ${ex.posture}</p>
+                    <p class="mb-2 leading-relaxed"><strong>Cómo presionar:</strong> ${ex.steps}</p>
+                    <p class="text-amber-900 bg-amber-50 p-2 rounded-xl border border-amber-200"><strong>Seguridad:</strong> ${ex.caution}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-jade-deep/10">
+                    <span id="timer-display-${i}" class="font-mono text-sm font-bold text-jade-deep">${ex.duration}s</span>
+                    <button onclick="startAcupressureTimer(${i}, ${ex.duration})" class="px-4 py-2 rounded-full bg-jade text-warm font-semibold hover:bg-jade-deep transition flex items-center gap-1.5"><i data-lucide="play" class="w-3.5 h-3.5"></i> Iniciar</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+    function startAcupressureTimer(idx, secs) {
+      if (activeTimer) clearInterval(activeTimer);
+      timerSeconds = secs;
+      const el = document.getElementById(`timer-display-${idx}`);
+      if (el) el.textContent = `${timerSeconds}s`;
+      activeTimer = setInterval(() => {
+        timerSeconds--;
+        const t = document.getElementById(`timer-display-${idx}`);
+        if (!t) { clearInterval(activeTimer); return; }
+        t.textContent = timerSeconds > 0 ? `${timerSeconds}s` : '¡Listo!';
+        if (timerSeconds <= 0) { clearInterval(activeTimer); showToast('Ejercicio de digitopresión completado.'); }
+      }, 1000);
+    }
+
+    // 6. PROTOCOLS
+    function renderProtocols(container) {
+      container.innerHTML = `
+        <div class="mb-6">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Referencia Clínica Educativa</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Protocolos de Referencia</h1>
+          <div class="mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Los protocolos invasivos (agujas, moxibustión) son solo material educativo para profesionales capacitados.</div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          ${PROTOCOLS.map(pr => `
+            <div class="bg-white rounded-3xl p-6 subtle-border flex flex-col justify-between gap-4 text-xs">
+              <div>
+                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-jade-soft text-jade-deep">${pr.system}</span>
+                <h2 class="font-display text-2xl font-bold text-jade-deep mt-2">${pr.title}</h2>
+                <p class="text-stone mt-1 mb-3">${pr.goal}</p>
+                <p class="mb-1"><strong>Desequilibrio MTC:</strong> ${pr.imbalance}</p>
+                <p class="mb-2"><strong>Diferenciación:</strong> ${pr.patterns}</p>
+                <div class="flex flex-wrap items-center gap-1.5 mb-2"><strong>Principales:</strong> ${pr.mainPoints.map(c => `<button onclick="openPointModal('${c}')" class="px-2 py-0.5 rounded-full bg-jade-deep text-gold font-semibold">${c}</button>`).join('')}</div>
+                <div class="flex flex-wrap items-center gap-1.5"><strong>Complementarios:</strong> ${pr.compPoints.map(c => `<button onclick="openPointModal('${c}')" class="px-2 py-0.5 rounded-full bg-beige text-jade-deep font-semibold">${c}</button>`).join('')}</div>
+              </div>
+              <div class="space-y-2 pt-3 border-t border-jade-deep/10 text-[11px]">
+                <p class="text-sky-900 bg-sky-50 p-2 rounded-xl"><strong>Evidencia:</strong> ${pr.evidence}</p>
+                <p class="text-amber-900 bg-amber-50 p-2 rounded-xl"><strong>Derivar a médico:</strong> ${pr.referral}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 7. FOUNDATIONS
+    function renderFoundations(container) {
+      container.innerHTML = `
+        <div class="mb-6">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Teoría de la Medicina Tradicional China</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Fundamentos, 5 Elementos y Emociones</h1>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-6 mb-8">
+          <div class="bg-white rounded-3xl p-6 subtle-border">
+            <h2 class="font-display text-2xl font-bold text-jade-deep mb-2">Cinco Elementos (Wu Xing)</h2>
+            <p class="text-xs text-stone mb-4">Ciclos Sheng (generación) y Ke (control). Haz clic en un elemento.</p>
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <svg viewBox="0 0 220 220" class="w-52 h-52 shrink-0">
+                <circle cx="110" cy="110" r="78" fill="none" stroke="#C8A96A" stroke-width="1.5" stroke-dasharray="4,4" />
+                <polygon points="110,32 156,174 36,86 184,86 64,174" fill="none" stroke="#6B7280" stroke-width="0.9" opacity="0.45" />
+                ${[{name:'Fuego',x:110,y:32},{name:'Tierra',x:184,y:86},{name:'Metal',x:156,y:174},{name:'Agua',x:64,y:174},{name:'Madera',x:36,y:86}].map(el => `
+                  <g class="cursor-pointer" onclick="showElementInfo('${el.name}')"><circle cx="${el.x}" cy="${el.y}" r="22" fill="${ELEMENTS[el.name].color}" stroke="#FAF7F2" stroke-width="2" /><text x="${el.x}" y="${el.y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#FAF7F2">${el.name}</text></g>
+                `).join('')}
+              </svg>
+              <div id="element-info" class="text-xs space-y-1.5 flex-1"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-6 subtle-border text-xs space-y-3">
+            <h2 class="font-display text-2xl font-bold text-jade-deep">Conceptos Esenciales y 8 Principios</h2>
+            <p><strong>Qi, Yin y Yang:</strong> Polos dinámicos complementarios que describen equilibrio energético funcional.</p>
+            <p><strong>Tres Tesoros:</strong> Jing (esencia), Qi (energía) y Shen (mente/espíritu).</p>
+            <p><strong>Sangre (Xue) y Jin Ye:</strong> Nutren, hidratan y sostienen el cuerpo según la MTC.</p>
+            <p><strong>Ocho Principios Diagnósticos:</strong> Yin / Yang · Interior / Exterior · Frío / Calor · Deficiencia / Exceso.</p>
+            <p class="p-3 rounded-2xl bg-beige/70 text-stone">Las asociaciones emoción-órgano (Hígado-ira, Corazón-alegría, Bazo-preocupación, Pulmón-tristeza, Riñón-miedo) son marcos culturales y educativos de la MTC, no equivalencias diagnósticas científicas.</p>
+          </div>
+        </div>
+      `;
+      showElementInfo('Madera');
+    }
+    function showElementInfo(name) {
+      const e = ELEMENTS[name];
+      document.getElementById('element-info').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-warm" style="background:${e.color}">${name}</span>
+        <p><strong>Yin:</strong> ${e.yin}</p><p><strong>Yang:</strong> ${e.yang}</p>
+        <p><strong>Emoción (MTC):</strong> ${e.emotion}</p><p><strong>Estación:</strong> ${e.season}</p><p><strong>Sabor:</strong> ${e.flavor}</p>
+      `;
+    }
+
+    // 8. ACADEMY
+    function renderAcademy(container) {
+      const savedScore = localStorage.getItem('acupuntura_quiz_score');
+      container.innerHTML = `
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div><span class="text-xs uppercase tracking-widest text-jade font-semibold">Formación Progresiva</span><h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Academia de Acupuntura</h1></div>
+          ${savedScore !== null ? `<span class="px-4 py-1.5 rounded-full bg-gold-soft text-gold-dark text-xs font-bold">Última puntuación: ${savedScore}/${ACADEMY_QUIZ.length}</span>` : ''}
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-white rounded-2xl p-5 subtle-border"><span class="text-[10px] font-bold text-jade uppercase">Nivel Inicial</span><h3 class="font-display text-xl font-bold text-jade-deep mt-1">Fundamentos y Meridianos</h3><p class="text-xs text-stone mt-1">Yin-Yang, Cinco Elementos y 12 canales principales.</p></div>
+          <div class="bg-white rounded-2xl p-5 subtle-border"><span class="text-[10px] font-bold text-gold-dark uppercase">Nivel Intermedio</span><h3 class="font-display text-xl font-bold text-jade-deep mt-1">Puntos y Clasificaciones</h3><p class="text-xs text-stone mt-1">Puntos Yuan, Luo, Shu, Mu y medición proporcional en cun.</p></div>
+          <div class="bg-white rounded-2xl p-5 subtle-border"><span class="text-[10px] font-bold text-jade-deep uppercase">Nivel Avanzado</span><h3 class="font-display text-xl font-bold text-jade-deep mt-1">Diferenciación y Seguridad</h3><p class="text-xs text-stone mt-1">Contraindicaciones anatómicas, derivación y evidencia clínica.</p></div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 subtle-border">
+          <h2 class="font-display text-2xl font-bold text-jade-deep mb-4">Cuestionario Interactivo</h2>
+          <div class="space-y-4">
+            ${ACADEMY_QUIZ.map((item, idx) => `
+              <div class="p-4 rounded-2xl bg-warm subtle-border">
+                <p class="text-sm font-semibold text-jade-deep mb-2">${idx + 1}. ${item.q}</p>
+                <div class="grid sm:grid-cols-2 gap-2">${item.options.map((opt, oi) => `<label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-jade-deep/10 text-xs cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" /> ${opt}</label>`).join('')}</div>
+              </div>
+            `).join('')}
+            <button onclick="gradeQuiz()" class="px-6 py-3 rounded-full bg-jade-deep text-warm text-xs font-semibold hover:bg-jade transition">Corregir y guardar progreso</button>
+          </div>
+        </div>
+      `;
+    }
+    function gradeQuiz() {
+      let score = 0;
+      ACADEMY_QUIZ.forEach((item, idx) => { const c = document.querySelector(`input[name="q${idx}"]:checked`); if (c && parseInt(c.value, 10) === item.a) score++; });
+      localStorage.setItem('acupuntura_quiz_score', score);
+      showToast(`Puntuación guardada: ${score} / ${ACADEMY_QUIZ.length}`);
+      renderView();
+    }
+
+    // 9. RECORDS (CRUD + PDF Print)
+    function renderRecords(container) {
+      const records = JSON.parse(localStorage.getItem('acupuntura_records') || '[]');
+      container.innerHTML = `
+        <div class="mb-6">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Registro Local Demostrativo</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Fichas y Registros Profesionales</h1>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 subtle-border space-y-3 text-xs">
+            <h2 class="font-display text-2xl font-bold text-jade-deep">Nueva Ficha</h2>
+            <input id="rec-name" type="text" placeholder="Nombre o código del consultante" class="w-full px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15" />
+            <input id="rec-reason" type="text" placeholder="Motivo de consulta" class="w-full px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15" />
+            <input id="rec-pattern" type="text" placeholder="Patrón energético MTC" class="w-full px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15" />
+            <input id="rec-points" type="text" placeholder="Puntos seleccionados (ej: LI4, ST36, PC6)" class="w-full px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15" />
+            <textarea id="rec-notes" rows="3" placeholder="Observaciones..." class="w-full px-3.5 py-2.5 rounded-xl bg-warm border border-jade-deep/15"></textarea>
+            <label class="flex items-start gap-2 text-[11px] text-stone"><input id="rec-consent" type="checkbox" class="mt-0.5" /> Confirmo consentimiento informado / uso educativo.</label>
+            <button onclick="saveRecord()" class="w-full py-3 rounded-full bg-jade-deep text-warm font-semibold hover:bg-jade transition">Guardar ficha local</button>
+          </div>
+          <div id="print-area" class="bg-white rounded-3xl p-6 subtle-border">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-2xl font-bold text-jade-deep">Guardadas (${records.length})</h2>
+              <button onclick="window.print()" class="px-3.5 py-1.5 rounded-full bg-gold-soft text-gold-dark text-xs font-semibold flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Imprimir / PDF</button>
+            </div>
+            <div class="space-y-3 max-h-[380px] overflow-y-auto">
+              ${records.length ? records.map((r, i) => `
+                <div class="p-4 rounded-2xl bg-warm subtle-border text-xs space-y-1">
+                  <div class="flex justify-between font-bold text-jade-deep"><span>${r.name}</span><span class="text-stone font-normal">${r.date}</span></div>
+                  <p><strong>Motivo:</strong> ${r.reason}</p><p><strong>Patrón MTC:</strong> ${r.pattern}</p><p><strong>Puntos:</strong> ${r.points}</p><p class="text-stone">${r.notes}</p>
+                </div>
+              `).join('') : '<p class="text-xs text-stone italic">No hay fichas guardadas aún.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveRecord() {
+      if (!document.getElementById('rec-consent').checked) { showToast('Marca el consentimiento informado.'); return; }
+      const name = document.getElementById('rec-name').value.trim();
+      const reason = document.getElementById('rec-reason').value.trim();
+      if (!name || !reason) { showToast('Completa identificador y motivo.'); return; }
+      const records = JSON.parse(localStorage.getItem('acupuntura_records') || '[]');
+      records.unshift({ name, reason, pattern: document.getElementById('rec-pattern').value.trim() || 'Por definir', points: document.getElementById('rec-points').value.trim() || 'Ninguno', notes: document.getElementById('rec-notes').value.trim(), date: new Date().toLocaleDateString('es-CL') });
+      localStorage.setItem('acupuntura_records', JSON.stringify(records));
+      showToast('Ficha guardada en el navegador.');
+      renderView();
+    }
+
+    // 10. ASSISTANT (Local Knowledge Engine)
+    function renderAssistant(container) {
+      container.innerHTML = `
+        <div class="mb-5">
+          <span class="text-xs uppercase tracking-widest text-jade font-semibold">Asistente Educativo Inteligente</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-jade-deep">Consulta Conversacional MTC</h1>
+          <p class="text-xs text-stone mt-1">Respuestas basadas en la base de datos OMS integrada, diferenciando teoría tradicional, evidencia y seguridad.</p>
+        </div>
+        <div class="bg-white rounded-3xl subtle-border overflow-hidden flex flex-col h-[500px]">
+          <div id="chat-messages" class="flex-1 p-5 overflow-y-auto space-y-4 bg-warm/40">
+            ${chatHistory.map(m => `<div class="flex ${m.role==='user'?'justify-end':'justify-start'}"><div class="max-w-[85%] px-4 py-3 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${m.role==='user'?'bg-jade-deep text-warm':'bg-white subtle-border text-jade-deep'}">${m.text}</div></div>`).join('')}
+          </div>
+          <div class="p-3 bg-white border-t border-jade-deep/10 flex items-center gap-2">
+            <input id="chat-input" onkeydown="if(event.key==='Enter') sendChat()" type="text" placeholder="Pregunta por un punto (ej: LI4, PC6), meridiano o síntoma..." class="flex-1 px-4 py-3 rounded-2xl bg-warm border border-jade-deep/15 text-xs sm:text-sm focus:outline-none" />
+            <button onclick="sendChat()" class="px-5 py-3 rounded-2xl bg-jade-deep text-warm text-xs font-semibold hover:bg-jade transition">Enviar</button>
+          </div>
+        </div>
+      `;
+      const box = document.getElementById('chat-messages');
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendChat() {
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      chatHistory.push({ role: 'user', text });
+      const q = text.toLowerCase();
+      const found = POINTS.find(p => q.includes(p.code.toLowerCase()) || q.includes(p.name.toLowerCase()) || q.includes(p.pinyin.toLowerCase()));
+      let reply = '';
+      if (found) {
+        reply = `**${found.code} – ${found.name}** (${found.pinyin} · ${found.chinese})\n\n• **Teoría tradicional MTC:** ${found.nature} Indicaciones: ${found.indications}\n• **Localización (cun):** ${found.location}\n• **Evidencia científica:** ${found.evidence}\n• **Seguridad:** ${found.cautions}`;
+      } else {
+        const matches = POINTS.filter(p => p.indications.toLowerCase().includes(q) || p.functions.some(f => f.toLowerCase().includes(q))).slice(0, 3);
+        if (matches.length) {
+          reply = `Para tu consulta sobre "${text}", estos puntos clásicos de la base OMS suelen estudiarse:\n\n` + matches.map(m => `• **${m.code} (${m.name})**: ${m.indications}\n  *Seguridad:* ${m.cautions}`).join('\n\n') + `\n\n*Recuerda: esta información es educativa y no reemplaza la evaluación médica.*`;
+        } else {
+          reply = 'No encontré una coincidencia exacta. Prueba escribiendo el código OMS de un punto (ej: **LI4**, **ST36**, **PC6**, **SP6**, **HT7**, **GB20**) o un síntoma como **náuseas**, **sueño**, **estrés** o **cervical**.';
+        }
+      }
+      chatHistory.push({ role: 'assistant', text: reply });
+      renderAssistant(document.getElementById('app-main'));
+      lucide.createIcons();
+    }
+
+    window.addEventListener('load', () => navigate('inicio'));
+  </script>
+</body>
+</html>
