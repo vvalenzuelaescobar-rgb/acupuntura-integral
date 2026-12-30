@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.acupuntura_integral.twa",
+        "sha256_cert_fingerprints": ["B0:71:E6:FD:FE:5E:C6:8D:EB:5D:71:F8:E4:FF:3C:66:26:E5:66:1E:32:C0:60:C6:B5:D4:DB:F8:5E:1B:7E:38"]
+      }
+    }]
